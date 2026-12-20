@@ -322,6 +322,20 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
 .topics button[aria-pressed=true]{background:var(--gold)}
 .r66 .txt{color:#111}
 
+
+/* CULTURE SHOCK PANELS */
+.shock{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin:10px 0 30px}
+.panel{position:relative;background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111;border-radius:6px;padding:46px 18px 18px;cursor:pointer;text-align:left;font:inherit;color:#111;min-height:190px;transition:transform .2s}
+.panel:nth-child(odd){transform:rotate(-1.2deg)}.panel:nth-child(even){transform:rotate(1deg)}
+.panel:hover{transform:rotate(0) scale(1.03)}
+.panel .fx{position:absolute;top:-18px;left:12px;font:30px Bangers,sans-serif;letter-spacing:.05em;color:#fff;background:var(--red);border:3px solid #111;padding:2px 12px;transform:rotate(-6deg);box-shadow:3px 3px 0 #111}
+.panel .q{font-size:20px;line-height:1.3;margin:0}
+.panel .a{display:none;margin-top:12px;padding:10px 12px;background:var(--gold);border:2px solid #111;border-radius:14px;font-size:17px;position:relative}
+.panel .a::before{content:"";position:absolute;top:-12px;left:22px;border:10px solid transparent;border-bottom-color:#111;border-top:0}
+.panel.open .a{display:block;animation:fadein .4s}
+.panel .tap{display:block;margin-top:10px;font-size:13px;color:#555}.panel.open .tap{display:none}
+.bubble{display:inline-block;position:relative;background:#fff;border:3px solid #111;border-radius:22px;padding:10px 18px;font-size:22px;box-shadow:5px 5px 0 #111;margin-top:18px}
+.bubble::after{content:"";position:absolute;bottom:-18px;left:40px;border:12px solid transparent;border-top-color:#111;border-bottom:0}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.presents,h1.big,.tagline,.starring,.cta,.warmup{opacity:1}}
 </style>
 </head>
@@ -347,6 +361,7 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
     <h1 class="big">My Life<br>in a Movie</h1>
     <div class="tagline">The favorite places I visited in the US<br>that made me feel in a movie</div>
     <div class="starring">STARRING<br><b>ROGÉRIO</b></div>
+    <div class="bubble">"Hi Sofia! Grab your popcorn 🍿, the movie is about to start!"</div>
     <div class="cta">
       <a class="btn" href="#new-york">▶ Roll the film</a>
     </div>
@@ -393,6 +408,8 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
     <h3>My <span>New York</span></h3>
 <div class="photos"><figure><img loading="lazy" src="img/ny-2.jpg" alt="Statue of Liberty"><figcaption>Statue of Liberty</figcaption></figure><figure><img loading="lazy" src="img/ny-1.jpg" alt="Manhattan from the Empire State"><figcaption>Manhattan from the Empire State</figcaption></figure><figure><img loading="lazy" src="img/ny-3.jpg" alt="Central Park in the snow"><figcaption>Central Park in the snow</figcaption></figure><figure><img loading="lazy" src="img/ny-4.jpg" alt="Central Park skyline"><figcaption>Central Park skyline</figcaption></figure><figure><img loading="lazy" src="img/ny-5.jpg" alt="Brooklyn Bridge at sunset"><figcaption>Brooklyn Bridge at sunset</figcaption></figure><figure><img loading="lazy" src="img/ny-6.jpg" alt="Brooklyn Bridge"><figcaption>Brooklyn Bridge</figcaption></figure></div><div class="feat"><div class="ftxt"><div class="act">NEW YORK · HOME ALONE 2</div><h4>Central Park in the snow</h4><ul><li>Central Park is bigger than the whole country of Monaco!</li><li>In <i>Home Alone 2: Lost in New York</i> (1992), Kevin walks around Central Park in the winter, and the stone Gapstow Bridge appears in the movie.</li><li>In <i>Home Alone 2</i>, Kevin also stays at the Plaza Hotel and sees the giant Christmas tree at Rockefeller Center.</li></ul><p class="task"><b>YOUR TURN</b> Have you ever seen snow? What would you do on a snowy day in New York?</p></div><div class="fmed"><div class="photos" style="grid-template-columns:repeat(2,minmax(0,1fr))"><figure><img loading="lazy" src="img/new-6.jpg" alt="Gapstow Bridge, Central Park"><figcaption>Gapstow Bridge</figcaption></figure><figure><img loading="lazy" src="img/ny-4.jpg" alt="Central Park skyline"><figcaption>Snowy Central Park</figcaption></figure></div></div></div>
 <div class="feat"><div class="ftxt"><div class="act">NEW YORK · 1931</div><h4>Empire State Building</h4><ul><li>It opened in 1931 and has 102 floors. For almost 40 years it was the tallest building in the world.</li><li>It was built in only about 13 months!</li><li>Famous scenes: <i>King Kong</i> (1933) climbs it, and in <i>Percy Jackson</i>, Mount Olympus is on the secret 600th floor.</li><li>Inside there is a museum wall with hundreds of movies filmed there.</li></ul><p class="task"><b>YOUR TURN</b> Would you go up to the top? Are you afraid of heights?</p></div><div class="fmed"><div class="photos"><figure><img loading="lazy" src="img/esb-2.jpg" alt="The view from the top"><figcaption>The view from the top</figcaption></figure><figure><img loading="lazy" src="img/esb-1.jpg" alt="The movie wall inside"><figcaption>The movie wall inside</figcaption></figure></div></div></div><div class="feat"><div class="ftxt"><div class="act">NEW YORK · GOSSIP GIRL</div><h4>Grand Central Terminal</h4><ul><li>The most famous train station in New York opened in 1913.</li><li>In the first scene of <i>Gossip Girl</i> (2007), Serena comes back to Manhattan by train and walks through Grand Central.</li><li>Look up! The ceiling is painted with stars and constellations, but they are painted backwards.</li><li>There is a "Whispering Gallery": you whisper into a corner and a person in the other corner can hear you!</li></ul><p class="task"><b>YOUR TURN</b> "Spotted!" Gossip Girl is all about secrets. What does "spotted" mean?</p></div><div class="fmed"><div class="yt"><div class="ytbox"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Xv_knp2mOuk?rel=0" title="Gossip Girl: Serena returns (Pilot)" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="ytcap"><b>🎬 Gossip Girl: Serena returns (Pilot)</b><a href="https://www.youtube.com/watch?v=Xv_knp2mOuk" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div></div></div>
+    <h3>Culture <span>shock!</span> 🗽</h3>
+    <div class="shock" data-shock="ny"></div>
     <h3>Let's <span>talk</span></h3>
     <div class="talk">
       <div class="card"><b>GUESS THE MOVIE</b><p>Which movies do you think were filmed in these places?</p></div>
@@ -468,6 +485,8 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
       <button class="btn gnext" id="wnext" type="button">Next clue ›</button>
     </div>
 
+    <h3>Culture <span>shock!</span> 🤠</h3>
+    <div class="shock" data-shock="nash"></div>
     <h3>Words from <span>Music City</span></h3>
     <div class="words" data-words="nash"></div>
     <div class="note">Tap a word to see what it means.</div>
@@ -566,6 +585,8 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
       <div class="card"><b>YOUR TURN</b><p>Christmas in LA is sunny, with palm trees, just like in Brazil! What do you do at Christmas?</p></div>
     </div>
 
+    <h3>Culture <span>shock!</span> 🌴</h3>
+    <div class="shock" data-shock="la"></div>
     <h3>On the <span>film set</span></h3>
     <div class="words" data-words="la"></div>
     <div class="note">Tap a word to see what it means.</div>
@@ -642,6 +663,8 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
 
 
     <div class="feat"><div class="ftxt"><div class="act">FLASHBACK · 2019</div><h4>My first time in the USA</h4><ul><li>In 2019, I went to the USA with <b>Jovens Embaixadores</b> (Youth Ambassadors), a program of the US Embassy for Brazilian public school students.</li><li>I visited an American high school: <b>lockers</b> in the hallway and the famous <b>yellow school bus</b>!</li><li>And I went to an American party, with the famous <b>red cups</b> you see in the movies.</li></ul><p class="task"><b>YOUR TURN</b> What would you like to see in an American school?</p></div><div class="fmed"><div class="photos" style="grid-template-columns:1fr"><figure style="aspect-ratio:16/9"><img loading="lazy" src="img/new-2.jpg" alt="Visiting an American high school"><figcaption>An American high school</figcaption></figure><figure style="aspect-ratio:16/9"><img loading="lazy" src="img/new-1.jpg" alt="An American party with red cups"><figcaption>Red cups and all!</figcaption></figure></div></div></div>
+    <h3>Culture <span>shock!</span> 🇺🇸 Things that surprise Brazilians</h3>
+    <div class="shock" data-shock="us"></div>
     <h3>Explore: <span>flip the card</span></h3>
     <div class="topics" id="topics"></div>
     <div class="cmp" id="cmp"></div>
@@ -1128,6 +1151,43 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
     if (e.target.closest("#lightbox")) lb.classList.remove("on");
   });
   addEventListener("keydown", e => { if (e.key === "Escape") $("lightbox").classList.remove("on"); });
+
+
+  // ---- Culture shock panels ----
+  const SH = {
+    ny: [
+      ["WALK FAST!", "Why is everybody running on the sidewalk?", "New Yorkers walk VERY fast. Stopping in the middle of the sidewalk to take a photo is the worst crime in the city! 😂"],
+      ["FOLD IT!", "How do New Yorkers eat pizza?", "They fold the slice in half and eat it while walking. A slice can cost only a few dollars."],
+      ["MEOW!", "Who works in the corner store?", "A cat! Many \"bodegas\" (small corner stores) have a cat that lives inside. They're famous on Instagram."],
+      ["HONK!", "What's the soundtrack of New York?", "Car horns! Taxi drivers honk all the time. The yellow cab is a symbol of the city."],
+      ["NOPE!", "Do New Yorkers say \"New York City\"?", "No! They just say \"the city\". And Manhattan, Brooklyn, Queens, the Bronx and Staten Island are the 5 \"boroughs\"."]
+    ],
+    nash: [
+      ["HOT!", "What is Nashville hot chicken?", "Fried chicken SO spicy that it comes on white bread with pickles, to help you survive! 🔥"],
+      ["Y'ALL!", "How do you say \"vocês\" in the South?", "\"Y'all\"! And for a really big group: \"all y'all\". 😄"],
+      ["YEEHAW!", "Are cowboy boots a costume?", "No! In Nashville people wear cowboy boots every day. There are stores with thousands of boots."],
+      ["HOWDY!", "Do strangers talk to you?", "Yes! \"Southern hospitality\": people smile, say hi and call you \"honey\" or \"sweetie\", even if they don't know you."]
+    ],
+    la: [
+      ["VROOM!", "Do people walk in LA?", "Almost never! People drive even to go two blocks. And they say freeway names with \"the\": \"Take the 405, then the 101.\""],
+      ["BRRR!", "What's a \"cold day\" in LA?", "60°F (about 15°C)! When it's 15 degrees, people wear puffer jackets and scarves. 🥶😂"],
+      ["SECRET!", "Does In-N-Out have a secret?", "A secret menu! Ask for your burger \"Animal Style\" and you get extra sauce, grilled onions and pickles."],
+      ["MINUTES!", "How far is the beach?", "In LA, nobody answers in miles. They say \"It's 20 minutes away\"... or 2 hours, with traffic! 🚗🚗🚗"],
+      ["STAR!", "Can you see a celebrity at the supermarket?", "Yes! In LA, the person next to you buying avocados can be a movie star. 🥑⭐"]
+    ],
+    us: [
+      ["ICE!", "What's in every drink?", "Lots and lots of ice. Even in winter! And refills of soda are often free."],
+      ["TAX!", "Why is the price different at the register?", "Sales tax is added at the end. A $10.00 T-shirt can cost $10.95!"],
+      ["GAP!", "What's strange about public bathroom doors?", "They have big gaps on the sides and under the door. You can almost see the person inside! 😳"],
+      ["SPOOKY!", "How big is Halloween?", "HUGE. People put giant skeletons (3 meters tall!) in front of their houses in September."],
+      ["DRIVE!", "How old do you have to be to drive?", "Only 16 in many states! In Brazil you have to wait until 18. Lots of American teens drive to high school."],
+      ["SMILE!", "Why does the server ask \"How are you doing?\" 5 times?", "It's normal to be super friendly. And they're working for tips! Just say: \"Great, thanks!\""]
+    ]
+  };
+  document.querySelectorAll("[data-shock]").forEach(box => {
+    box.innerHTML = SH[box.dataset.shock].map(([fx, q, a]) => `<button class="panel" type="button"><span class="fx">${fx}</span><p class="q">${q}</p><span class="a">${a}</span><span class="tap">Tap to find out 👆</span></button>`).join("");
+  });
+  document.addEventListener("click", e => { const p = e.target.closest(".panel"); if (p) p.classList.toggle("open"); });
 
   // ---- Routing ----
   const ids = ["intro", "new-york", "nashville", "los-angeles", "percy", "here-and-there", "games"];
