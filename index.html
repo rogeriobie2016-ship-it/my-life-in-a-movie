@@ -264,6 +264,7 @@ video.clip{width:100%;border-radius:16px;background:#000;max-height:560px}
 .mc .f{background:repeating-linear-gradient(45deg,#c8102e 0 12px,#a00c24 12px 24px);font:28px Anton,sans-serif;color:#fff;border:3px solid var(--gold)}
 .mc .b{transform:rotateY(180deg);background:#f4efe6;color:#111;padding:8px;text-align:center;font:clamp(15px,2.2vw,22px)/1.1 Anton,sans-serif;text-transform:uppercase}
 .mc .b img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.mc .b .mt{position:absolute;left:0;right:0;bottom:0;background:var(--gold);color:#111;border-top:3px solid #111;padding:6px;font-size:clamp(14px,2vw,20px)}
 .mc.done .b{box-shadow:0 0 0 4px var(--gold) inset}
 .memtop{display:flex;justify-content:center;gap:24px;font-weight:700;color:var(--muted);margin-bottom:14px}.memtop b{color:var(--gold)}
 
@@ -337,6 +338,25 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
 .panel .tap{display:block;margin-top:10px;font-size:13px;color:#555}.panel.open .tap{display:none}
 .bubble{display:inline-block;position:relative;background:#fff;border:3px solid #111;border-radius:22px;padding:10px 18px;font-size:22px;box-shadow:5px 5px 0 #111;margin-top:18px}
 .bubble::after{content:"";position:absolute;bottom:-18px;left:40px;border:12px solid transparent;border-top-color:#111;border-bottom:0}
+
+/* MOVIE WALL */
+.mwall{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px;margin-bottom:30px}
+.mv{background:#111;border:3px solid #111;box-shadow:5px 5px 0 #111;border-radius:10px;overflow:hidden;cursor:pointer;padding:0;font:inherit;text-align:left;color:#fff}
+.mv .th{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#e63946,#4361ee)}
+.mv .th img{width:100%;height:100%;object-fit:cover;display:block}
+.mv .th::after{content:"▶";position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:var(--gold);color:#111;border:3px solid #111;display:grid;place-items:center;font-size:24px}
+.mv iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.mv .cap{padding:10px 12px;background:#fff;color:#111;border-top:3px solid #111}
+.mv .cap b{font:22px Bangers,sans-serif;letter-spacing:.04em;display:block}
+.mv .cap span{font-size:14px}
+/* POP QUIZ */
+.pop{margin:26px auto;max-width:820px;background:#4cc9f0;border:3px solid #111;box-shadow:6px 6px 0 #111;border-radius:12px;padding:20px 22px;position:relative}
+.pop .tag{position:absolute;top:-20px;left:16px;font:28px Bangers,sans-serif;background:var(--gold);border:3px solid #111;padding:2px 12px;transform:rotate(-4deg)}
+.pop p{font-size:22px;margin:8px 0 14px;color:#111}
+.pop .ch{display:flex;flex-wrap:wrap;gap:10px}
+.pop .ch button{font:700 17px "Comic Neue",sans-serif;background:#fff;color:#111;border:3px solid #111;border-radius:10px;padding:10px 14px;min-height:48px;cursor:pointer;box-shadow:3px 3px 0 #111}
+.pop .ch button.ok{background:#06d6a0}.pop .ch button.no{background:#ff8fa3;text-decoration:line-through}
+.pop .ex{display:none;margin-top:12px;background:#fff;border:2px solid #111;border-radius:12px;padding:10px 12px;color:#111}.pop.done .ex{display:block}
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.presents,h1.big,.tagline,.starring,.cta,.warmup{opacity:1}}
 </style>
 </head>
@@ -406,9 +426,13 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
     <div class="stripnav"><button data-strip="strip-ny" data-dir="-1" aria-label="Previous">‹</button><button data-strip="strip-ny" data-dir="1" aria-label="Next">›</button></div>
 
 
+    <h3>Filmed <span>here!</span> 🎬</h3>
+    <div class="mwall" data-wall="ny"></div>
     <h3>My <span>New York</span></h3>
 <div class="photos"><figure><img loading="lazy" src="img/ny-2.jpg" alt="Statue of Liberty"><figcaption>Statue of Liberty</figcaption></figure><figure><img loading="lazy" src="img/ny-1.jpg" alt="Manhattan from the Empire State"><figcaption>Manhattan from the Empire State</figcaption></figure><figure><img loading="lazy" src="img/ny-3.jpg" alt="Central Park in the snow"><figcaption>Central Park in the snow</figcaption></figure><figure><img loading="lazy" src="img/ny-4.jpg" alt="Central Park skyline"><figcaption>Central Park skyline</figcaption></figure><figure><img loading="lazy" src="img/ny-5.jpg" alt="Brooklyn Bridge at sunset"><figcaption>Brooklyn Bridge at sunset</figcaption></figure><figure><img loading="lazy" src="img/ny-6.jpg" alt="Brooklyn Bridge"><figcaption>Brooklyn Bridge</figcaption></figure></div><div class="feat"><div class="ftxt"><div class="act">NEW YORK · HOME ALONE 2</div><h4>Central Park in the snow</h4><ul><li>Central Park is bigger than the whole country of Monaco!</li><li>In <i>Home Alone 2: Lost in New York</i> (1992), Kevin walks around Central Park in the winter, and the stone Gapstow Bridge appears in the movie.</li><li>In <i>Home Alone 2</i>, Kevin also stays at the Plaza Hotel and sees the giant Christmas tree at Rockefeller Center.</li></ul><p class="task"><b>YOUR TURN</b> Have you ever seen snow? What would you do on a snowy day in New York?</p></div><div class="fmed"><div class="photos" style="grid-template-columns:repeat(2,minmax(0,1fr))"><figure><img loading="lazy" src="img/new-6.jpg" alt="Gapstow Bridge, Central Park"><figcaption>Gapstow Bridge</figcaption></figure><figure><img loading="lazy" src="img/ny-4.jpg" alt="Central Park skyline"><figcaption>Snowy Central Park</figcaption></figure></div></div></div>
-<div class="feat"><div class="ftxt"><div class="act">NEW YORK · 1931</div><h4>Empire State Building</h4><ul><li>It opened in 1931 and has 102 floors. For almost 40 years it was the tallest building in the world.</li><li>It was built in only about 13 months!</li><li>Famous scenes: <i>King Kong</i> (1933) climbs it, and in <i>Percy Jackson</i>, Mount Olympus is on the secret 600th floor.</li><li>Inside there is a museum wall with hundreds of movies filmed there.</li></ul><p class="task"><b>YOUR TURN</b> Would you go up to the top? Are you afraid of heights?</p></div><div class="fmed"><div class="photos"><figure><img loading="lazy" src="img/esb-2.jpg" alt="The view from the top"><figcaption>The view from the top</figcaption></figure><figure><img loading="lazy" src="img/esb-1.jpg" alt="The movie wall inside"><figcaption>The movie wall inside</figcaption></figure></div></div></div><div class="feat"><div class="ftxt"><div class="act">NEW YORK · GOSSIP GIRL</div><h4>Grand Central Terminal</h4><ul><li>The most famous train station in New York opened in 1913.</li><li>In the first scene of <i>Gossip Girl</i> (2007), Serena comes back to Manhattan by train and walks through Grand Central.</li><li>Look up! The ceiling is painted with stars and constellations, but they are painted backwards.</li><li>There is a "Whispering Gallery": you whisper into a corner and a person in the other corner can hear you!</li></ul><p class="task"><b>YOUR TURN</b> "Spotted!" Gossip Girl is all about secrets. What does "spotted" mean?</p></div><div class="fmed"><div class="yt"><div class="ytbox"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Xv_knp2mOuk?rel=0" title="Gossip Girl: Serena returns (Pilot)" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="ytcap"><b>🎬 Gossip Girl: Serena returns (Pilot)</b><a href="https://www.youtube.com/watch?v=Xv_knp2mOuk" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div></div></div>
+<div class="pop" data-pop="ny1"></div>
+<div class="feat"><div class="ftxt"><div class="act">NEW YORK · 1931</div><h4>Empire State Building</h4><ul><li>It opened in 1931 and has 102 floors. For almost 40 years it was the tallest building in the world.</li><li>It was built in only about 13 months!</li><li>Famous scenes: <i>King Kong</i> (1933) climbs it, and in <i>Percy Jackson</i>, Mount Olympus is on the secret 600th floor.</li><li>Inside there is a museum wall with hundreds of movies filmed there.</li></ul><p class="task"><b>YOUR TURN</b> Would you go up to the top? Are you afraid of heights?</p></div><div class="fmed"><div class="photos"><figure><img loading="lazy" src="img/esb-2.jpg" alt="The view from the top"><figcaption>The view from the top</figcaption></figure><figure><img loading="lazy" src="img/esb-1.jpg" alt="The movie wall inside"><figcaption>The movie wall inside</figcaption></figure></div></div></div><div class="pop" data-pop="ny2"></div>
+<div class="feat"><div class="ftxt"><div class="act">NEW YORK · GOSSIP GIRL</div><h4>Grand Central Terminal</h4><ul><li>The most famous train station in New York opened in 1913.</li><li>In the first scene of <i>Gossip Girl</i> (2007), Serena comes back to Manhattan by train and walks through Grand Central.</li><li>Look up! The ceiling is painted with stars and constellations, but they are painted backwards.</li><li>There is a "Whispering Gallery": you whisper into a corner and a person in the other corner can hear you!</li></ul><p class="task"><b>YOUR TURN</b> "Spotted!" Gossip Girl is all about secrets. What does "spotted" mean?</p></div><div class="fmed"><div class="yt"><div class="ytbox"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Xv_knp2mOuk?rel=0" title="Gossip Girl: Serena returns (Pilot)" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="ytcap"><b>🎬 Gossip Girl: Serena returns (Pilot)</b><a href="https://www.youtube.com/watch?v=Xv_knp2mOuk" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div></div></div>
     <h3>Culture <span>shock!</span> 🗽</h3>
     <div class="shock" data-shock="ny"></div>
     <h3>Let's <span>talk</span></h3>
@@ -451,6 +475,8 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
 
   <div class="wrap">
     <h3>My <span>Nashville</span></h3><div class="photos"><figure><img loading="lazy" src="img/nash-4.jpg" alt="Me at the Parthenon"><figcaption>Me at the Parthenon</figcaption></figure><figure><img loading="lazy" src="img/nash-3.jpg" alt="The Parthenon at night"><figcaption>The Parthenon at night</figcaption></figure><figure><img loading="lazy" src="img/nash-5.jpg" alt="A honky-tonk on Broadway"><figcaption>A honky-tonk on Broadway</figcaption></figure><figure><img loading="lazy" src="img/nash-1.jpg" alt="Wall of country stars"><figcaption>Wall of country stars</figcaption></figure><figure><img loading="lazy" src="img/nash-2.jpg" alt="Who is Taylor Swift?"><figcaption>Who is Taylor Swift?</figcaption></figure></div>
+    <h3>Filmed <span>here!</span> 🎬</h3>
+    <div class="mwall" data-wall="nash"></div>
     <h3>Why is Nashville <span>Music City?</span></h3>
     <div class="facts4">
       <div class="card"><strong>1925</strong><p>The <b>Grand Ole Opry</b> started as a radio show. It's still on the air today: the longest-running radio show in American history.</p></div>
@@ -477,6 +503,7 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
         <li>She started in country music, then became a pop superstar.</li></ul></div>
     </div>
 
+<div class="pop" data-pop="nash1"></div>
     <h3>Game: <span>who's the star?</span></h3>
     <div class="who">
       <div class="gtop"><span>CLUE <b id="wnum">1</b> / <span id="wtot"></span></span><span>SCORE <b id="wscore">0</b></span></div>
@@ -526,7 +553,11 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
 
   <div class="wrap">
 
-    <h3>My <span>Los Angeles</span></h3><div class="photos"><figure><img loading="lazy" src="img/smp-1.jpg" alt="Santa Monica Pier"><figcaption>Santa Monica Pier</figcaption></figure><figure><img loading="lazy" src="img/smp-5.jpg" alt="Pacific Park"><figcaption>Pacific Park</figcaption></figure><figure><img loading="lazy" src="img/smp-3.jpg" alt="Venice Beach"><figcaption>Venice Beach</figcaption></figure><figure><img loading="lazy" src="img/venice-3.jpg" alt="The Venice canals"><figcaption>The Venice canals</figcaption></figure><figure><img loading="lazy" src="img/innout-1.jpg" alt="In-N-Out Burger"><figcaption>In-N-Out Burger</figcaption></figure><figure><img loading="lazy" src="img/smp-2.jpg" alt="The Pacific Ocean"><figcaption>The Pacific Ocean</figcaption></figure></div><div class="feat"><div class="ftxt"><div class="act">LOS ANGELES · LA LA LAND</div><h4>Griffith Observatory</h4><ul><li>It opened in 1935 on a hill above Los Angeles, and it is free to visit!</li><li>From the top you can see the whole city and the Hollywood sign.</li><li>In <i>La La Land</i> (2016), Mia and Sebastian dance and float inside the planetarium. The movie won 6 Oscars.</li><li>It is also in <i>Rebel Without a Cause</i> (1955), and there is a statue of James Dean there.</li></ul><p class="task"><b>YOUR TURN</b> Mia and Sebastian dance in the stars. What is your dream place to dance?</p></div><div class="fmed"><div class="yt"><div class="ytbox"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/m5zdEQHuxOY?rel=0" title="La La Land: the planetarium scene" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="ytcap"><b>🎬 La La Land: the planetarium scene</b><a href="https://www.youtube.com/watch?v=m5zdEQHuxOY" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div><div class="photos"><figure><img loading="lazy" src="img/griffith-3.jpg" alt="The Hollywood sign behind me"><figcaption>The Hollywood sign behind me</figcaption></figure><figure><img loading="lazy" src="img/griffith-2.jpg" alt="Sunset at Griffith"><figcaption>Sunset at Griffith</figcaption></figure></div></div></div><div class="photos" style="margin-top:-14px"><figure><img loading="lazy" src="img/griffith-5.jpg" alt="The painted ceiling"><figcaption>The painted ceiling</figcaption></figure><figure><img loading="lazy" src="img/griffith-7.jpg" alt="The Tesla coil"><figcaption>The Tesla coil</figcaption></figure><figure><img loading="lazy" src="img/griffith-4.jpg" alt="Hollywood sign at sunset"><figcaption>Hollywood sign at sunset</figcaption></figure><figure style="cursor:default"><video class="clip" src="img/griffith.mp4" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:cover;border-radius:0"></video><figcaption>LA lights at night</figcaption></figure></div><div class="feat"><div class="ftxt"><div class="act">LOS ANGELES · THE OSCARS</div><h4>Academy Museum</h4><ul><li>The museum of the Academy, the people who give the <b>Oscars</b>. It opened in 2021.</li><li>You can see a real Oscar statuette and say your own "thank you" speech!</li><li>There was a <i>Barbie</i> (2023) exhibition with the pink Corvette and the Dreamhouse.</li><li>And a <i>Jaws</i> exhibition for the movie’s 50th birthday: <i>Jaws</i> (1975) was the first summer blockbuster.</li></ul><p class="task"><b>YOUR TURN</b> Give your Oscar speech in English: "I want to thank..."</p></div><div class="fmed"><div class="photos"><figure><img loading="lazy" src="img/movies-6.jpg" alt="Oscars! Oscars!"><figcaption>Oscars! Oscars!</figcaption></figure><figure><img loading="lazy" src="img/movies-2.jpg" alt="A real Oscar"><figcaption>A real Oscar</figcaption></figure><figure><img loading="lazy" src="img/movies-5.jpg" alt="Barbie’s pink Corvette"><figcaption>Barbie’s pink Corvette</figcaption></figure><figure><img loading="lazy" src="img/movies-4.jpg" alt="The Barbie Dreamhouse"><figcaption>The Barbie Dreamhouse</figcaption></figure></div><video class="clip" src="img/jaws.mp4" controls muted playsinline poster=""></video></div></div><div class="feat"><div class="ftxt"><div class="act">LOS ANGELES · COLLEGE LIFE</div><h4>UCLA and USC</h4><ul><li>In the US, "college" means university (remember the false friend!).</li><li>UCLA and USC are big rivals, especially in American football.</li><li>USC has one of the most famous film schools in the world. George Lucas, the creator of <i>Star Wars</i>, studied there.</li><li>UCLA’s Royce Hall appears in lots of movies and TV shows about college.</li></ul><p class="task"><b>YOUR TURN</b> Would you like to study in the USA? What would you study?</p></div><div class="fmed"><div class="photos"><figure><img loading="lazy" src="img/ucla-4.jpg" alt="Royce Hall, UCLA"><figcaption>Royce Hall, UCLA</figcaption></figure><figure><img loading="lazy" src="img/ucla-5.jpg" alt="The UCLA library"><figcaption>The UCLA library</figcaption></figure><figure><img loading="lazy" src="img/usc-1.jpg" alt="USC"><figcaption>USC</figcaption></figure><figure><img loading="lazy" src="img/usc-2.jpg" alt="Tommy Trojan, USC"><figcaption>Tommy Trojan, USC</figcaption></figure></div></div></div>
+    <h3>Filmed <span>here!</span> 🎬</h3>
+    <div class="mwall" data-wall="la"></div>
+    <h3>My <span>Los Angeles</span></h3><div class="photos"><figure><img loading="lazy" src="img/smp-1.jpg" alt="Santa Monica Pier"><figcaption>Santa Monica Pier</figcaption></figure><figure><img loading="lazy" src="img/smp-5.jpg" alt="Pacific Park"><figcaption>Pacific Park</figcaption></figure><figure><img loading="lazy" src="img/smp-3.jpg" alt="Venice Beach"><figcaption>Venice Beach</figcaption></figure><figure><img loading="lazy" src="img/venice-3.jpg" alt="The Venice canals"><figcaption>The Venice canals</figcaption></figure><figure><img loading="lazy" src="img/innout-1.jpg" alt="In-N-Out Burger"><figcaption>In-N-Out Burger</figcaption></figure><figure><img loading="lazy" src="img/smp-2.jpg" alt="The Pacific Ocean"><figcaption>The Pacific Ocean</figcaption></figure></div><div class="feat"><div class="ftxt"><div class="act">LOS ANGELES · LA LA LAND</div><h4>Griffith Observatory</h4><ul><li>It opened in 1935 on a hill above Los Angeles, and it is free to visit!</li><li>From the top you can see the whole city and the Hollywood sign.</li><li>In <i>La La Land</i> (2016), Mia and Sebastian dance and float inside the planetarium. The movie won 6 Oscars.</li><li>It is also in <i>Rebel Without a Cause</i> (1955), and there is a statue of James Dean there.</li></ul><p class="task"><b>YOUR TURN</b> Mia and Sebastian dance in the stars. What is your dream place to dance?</p></div><div class="fmed"><div class="yt"><div class="ytbox"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/m5zdEQHuxOY?rel=0" title="La La Land: the planetarium scene" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="ytcap"><b>🎬 La La Land: the planetarium scene</b><a href="https://www.youtube.com/watch?v=m5zdEQHuxOY" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div><div class="photos"><figure><img loading="lazy" src="img/griffith-3.jpg" alt="The Hollywood sign behind me"><figcaption>The Hollywood sign behind me</figcaption></figure><figure><img loading="lazy" src="img/griffith-2.jpg" alt="Sunset at Griffith"><figcaption>Sunset at Griffith</figcaption></figure></div></div></div><div class="photos" style="margin-top:-14px"><figure><img loading="lazy" src="img/griffith-5.jpg" alt="The painted ceiling"><figcaption>The painted ceiling</figcaption></figure><figure><img loading="lazy" src="img/griffith-7.jpg" alt="The Tesla coil"><figcaption>The Tesla coil</figcaption></figure><figure><img loading="lazy" src="img/griffith-4.jpg" alt="Hollywood sign at sunset"><figcaption>Hollywood sign at sunset</figcaption></figure><figure style="cursor:default"><video class="clip" src="img/griffith.mp4" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:cover;border-radius:0"></video><figcaption>LA lights at night</figcaption></figure></div><div class="pop" data-pop="la1"></div>
+<div class="feat"><div class="ftxt"><div class="act">LOS ANGELES · THE OSCARS</div><h4>Academy Museum</h4><ul><li>The museum of the Academy, the people who give the <b>Oscars</b>. It opened in 2021.</li><li>You can see a real Oscar statuette and say your own "thank you" speech!</li><li>There was a <i>Barbie</i> (2023) exhibition with the pink Corvette and the Dreamhouse.</li><li>And a <i>Jaws</i> exhibition for the movie’s 50th birthday: <i>Jaws</i> (1975) was the first summer blockbuster.</li></ul><p class="task"><b>YOUR TURN</b> Give your Oscar speech in English: "I want to thank..."</p></div><div class="fmed"><div class="photos"><figure><img loading="lazy" src="img/movies-6.jpg" alt="Oscars! Oscars!"><figcaption>Oscars! Oscars!</figcaption></figure><figure><img loading="lazy" src="img/movies-2.jpg" alt="A real Oscar"><figcaption>A real Oscar</figcaption></figure><figure><img loading="lazy" src="img/movies-5.jpg" alt="Barbie’s pink Corvette"><figcaption>Barbie’s pink Corvette</figcaption></figure><figure><img loading="lazy" src="img/movies-4.jpg" alt="The Barbie Dreamhouse"><figcaption>The Barbie Dreamhouse</figcaption></figure></div><video class="clip" src="img/jaws.mp4" controls muted playsinline poster=""></video></div></div><div class="pop" data-pop="la2"></div>
+<div class="feat"><div class="ftxt"><div class="act">LOS ANGELES · COLLEGE LIFE</div><h4>UCLA and USC</h4><ul><li>In the US, "college" means university (remember the false friend!).</li><li>UCLA and USC are big rivals, especially in American football.</li><li>USC has one of the most famous film schools in the world. George Lucas, the creator of <i>Star Wars</i>, studied there.</li><li>UCLA’s Royce Hall appears in lots of movies and TV shows about college.</li></ul><p class="task"><b>YOUR TURN</b> Would you like to study in the USA? What would you study?</p></div><div class="fmed"><div class="photos"><figure><img loading="lazy" src="img/ucla-4.jpg" alt="Royce Hall, UCLA"><figcaption>Royce Hall, UCLA</figcaption></figure><figure><img loading="lazy" src="img/ucla-5.jpg" alt="The UCLA library"><figcaption>The UCLA library</figcaption></figure><figure><img loading="lazy" src="img/usc-1.jpg" alt="USC"><figcaption>USC</figcaption></figure><figure><img loading="lazy" src="img/usc-2.jpg" alt="Tommy Trojan, USC"><figcaption>Tommy Trojan, USC</figcaption></figure></div></div></div>
     <div class="feat"><div class="ftxt"><div class="act">LOS ANGELES · TEEN VOGUE</div><h4>Celebrities I saw</h4><ul><li>At a Teen Vogue event in LA, I saw some famous people up close!</li><li>In LA you can see celebrities at events, restaurants, or even at the supermarket.</li><li>Teen Vogue is a famous American magazine for teenagers. Its Summit has talks with actors, singers and creators.</li></ul><p class="task"><b>YOUR TURN</b> Which celebrity would you like to meet? What would you say to them in English?</p></div><div class="fmed"><div class="reel" style="flex:none;width:100%;max-width:420px;margin:0 auto"><iframe loading="lazy" src="https://www.instagram.com/p/DO2V3VTEffE/embed/" title="Celebrities I saw: Teen Vogue" allowtransparency="true" allow="encrypted-media; fullscreen" style="height:640px"></iframe><a class="open" href="https://www.instagram.com/p/DO2V3VTEffE/" target="_blank" rel="noopener">Open on Instagram ↗</a></div><div class="photos" style="grid-template-columns:repeat(2,minmax(0,1fr))"><figure><img loading="lazy" src="img/new-4.jpg" alt="Teen Vogue Summit photo booth"><figcaption>Teen Vogue Summit</figcaption></figure><figure><img loading="lazy" src="img/new-3.jpg" alt="My photo on the big screen"><figcaption>On the big screen!</figcaption></figure></div></div></div>
     <h3>Backstage: <span>who's on stage?</span></h3>
     <div class="photos tvv" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr))"><video class="clip" src="img/tv1.mp4" poster="img/tv1.jpg" preload="none" controls playsinline style="aspect-ratio:720/878;object-fit:cover"></video><video class="clip" src="img/tv2.mp4" poster="img/tv2.jpg" preload="none" controls playsinline style="aspect-ratio:720/878;object-fit:cover"></video><video class="clip" src="img/tv3.mp4" poster="img/tv3.jpg" preload="none" controls playsinline style="aspect-ratio:720/878;object-fit:cover"></video><video class="clip" src="img/tv4.mp4" poster="img/tv4.jpg" preload="none" controls playsinline style="aspect-ratio:720/878;object-fit:cover"></video><video class="clip" src="img/tv5.mp4" poster="img/tv5.jpg" preload="none" controls playsinline style="aspect-ratio:720/878;object-fit:cover"></video><video class="clip" src="img/tv6.mp4" poster="img/tv6.jpg" preload="none" controls playsinline style="aspect-ratio:720/878;object-fit:cover"></video></div>
@@ -538,6 +569,7 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
 
 
 
+<div class="pop" data-pop="la3"></div>
     <div class="r66" id="route66">
       <div class="shield"><svg viewBox="0 0 200 220" aria-label="Route 66 sign">
         <path d="M100 6 C140 6 178 4 190 14 C196 60 186 90 196 120 C180 190 130 200 100 214 C70 200 20 190 4 120 C14 90 4 60 10 14 C22 4 60 6 100 6Z" fill="#fff" stroke="#1d1a16" stroke-width="6"/>
@@ -615,6 +647,7 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
       </svg>
     </div>
     <div id="pcard"></div>
+<div class="pop" data-pop="pj1"></div>
     <div class="yt" style="margin-top:22px"><div class="ytbox"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/C4AXul4xVTQ?rel=0" title="Percy Jackson and the Olympians trailer" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div><div class="ytcap"><b>🎬 Percy Jackson and the Olympians: official trailer (Disney+)</b><a href="https://www.youtube.com/watch?v=C4AXul4xVTQ" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div>
     <div class="note">Pins are approximate. Book = <i>The Lightning Thief</i> (2005) unless it says another book.</div>
 
@@ -694,7 +727,7 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
   </header>
   <div class="wrap">
     <h3>Memory: <span>place + movie</span></h3>
-    <div class="memtop"><span>MOVES <b id="mmoves">0</b></span><span>PAIRS <b id="mpairs">0</b> / 6</span></div>
+    <div class="memtop"><span>MOVES <b id="mmoves">0</b></span><span>PAIRS <b id="mpairs">0</b> / 6</span><span>Match MY photo 📸 with the MOVIE 🎬!</span></div>
     <div class="mem" id="mem"></div>
     <div style="text-align:center;margin-top:14px"><button class="btn ghost" id="mreset" type="button">Shuffle ↺</button></div>
 
@@ -1087,12 +1120,12 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
 
 
   // ---- Memory ----
-  const M = [["griffith-2","La La Land"],["nash-4","Percy Jackson (2010)"],["movies-5","Barbie"],["smp-4","Cars (Route 66)"],["esb-2","King Kong"],["lana-5","Lana Del Rey"]];
+  const M = [["griffith-2","La La Land","m5zdEQHuxOY"],["nash-4","Percy Jackson","C4AXul4xVTQ"],["movies-5","Barbie","yegdyDsxZkM"],["smp-4","Cars (Route 66)","SbXIj2T-_uk"],["new-6","Home Alone 2","ZD1D3w0RA60"],["lana-5","West Coast (Lana)","oKxuiw3iMBE"]];
   let mFirst = null, mLock = false, mMoves = 0, mPairs = 0;
   function dealMem() {
-    const cards = M.flatMap(([img, t], i) => [{ i, img }, { i, t }]).sort(() => Math.random() - .5);
+    const cards = M.flatMap(([img, t, yt], i) => [{ i, img }, { i, t, yt }]).sort(() => Math.random() - .5);
     mFirst = null; mLock = false; mMoves = 0; mPairs = 0; $("mmoves").textContent = 0; $("mpairs").textContent = 0;
-    $("mem").innerHTML = cards.map(c => `<button class="mc" type="button" data-i="${c.i}"><div class="in"><div class="f">🎬</div><div class="b">${c.img ? `<img src="img/${c.img}.jpg" alt="">` : c.t}</div></div></button>`).join("");
+    $("mem").innerHTML = cards.map(c => `<button class="mc" type="button" data-i="${c.i}"><div class="in"><div class="f">🎬</div><div class="b">${c.img ? `<img src="img/${c.img}.jpg" alt="">` : `<img src="https://img.youtube.com/vi/${c.yt}/hqdefault.jpg" alt=""><span class="mt">🎬 ${c.t}</span>`}</div></div></button>`).join("");
   }
   $("mem").addEventListener("click", e => {
     const c = e.target.closest(".mc"); if (!c || mLock || c.classList.contains("up") || c.classList.contains("done")) return;
@@ -1189,6 +1222,46 @@ h3{color:#111;font-size:40px}h3 span{color:var(--red)}
     box.innerHTML = SH[box.dataset.shock].map(([fx, q, a]) => `<button class="panel" type="button"><span class="fx">${fx}</span><p class="q">${q}</p><span class="a">${a}</span><span class="tap">Tap to find out 👆</span></button>`).join("");
   });
   document.addEventListener("click", e => { const p = e.target.closest(".panel"); if (p) p.classList.toggle("open"); });
+
+
+  // ---- Movie walls ----
+  const MW = {
+    ny: [["ZD1D3w0RA60","Home Alone 2","1992 · Kevin alone in the Plaza Hotel and Central Park"],["_yhFofFZGcc","Spider-Man","2002 · Peter Parker swings over Manhattan"],["Xv_knp2mOuk","Gossip Girl","2007 · Serena arrives at Grand Central"],["C4AXul4xVTQ","Percy Jackson","2023 · Olympus is on the Empire State"]],
+    nash: [["BAa91FaquPA","Hannah Montana: The Movie","2009 · Miley goes back home to Tennessee"]],
+    la: [["m5zdEQHuxOY","La La Land","2016 · Griffith Observatory"],["yegdyDsxZkM","Barbie","2023 · Barbie drives to the real world: LA!"],["8X99Zk2C_pM","Jaws","1975 · The first summer blockbuster"],["SbXIj2T-_uk","Cars","2006 · Inspired by Route 66"],["oKxuiw3iMBE","West Coast","2014 · Lana Del Rey in Venice"]]
+  };
+  document.querySelectorAll("[data-wall]").forEach(w => {
+    w.innerHTML = MW[w.dataset.wall].map(([id, t, d]) => `<button class="mv" type="button" data-id="${id}"><div class="th"><img loading="lazy" src="https://img.youtube.com/vi/${id}/hqdefault.jpg" alt="${t}"></div><div class="cap"><b>${t}</b><span>${d}</span></div></button>`).join("");
+  });
+  document.addEventListener("click", e => {
+    const m = e.target.closest(".mv"); if (!m) return;
+    const th = m.querySelector(".th"); if (!th) return;
+    th.outerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${m.dataset.id}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`;
+  });
+
+  // ---- Pop quizzes ----
+  const PQ = {
+    ny1: ["Kevin from Home Alone 2 stays in a very fancy hotel in New York. Which one?", ["The Plaza Hotel", "A camping tent", "The White House"], 0, "The Plaza! He uses his dad's credit card. Don't try this at home! 😂"],
+    ny2: ["Which is the tallest?", ["The Statue of Liberty", "The Empire State Building", "Christ the Redeemer"], 1, "Empire State: 443 m with the antenna. Statue of Liberty: 93 m with the base. Christ the Redeemer: 38 m (but on top of a mountain!)."],
+    nash1: ["What do people in Nashville say instead of \"you guys\"?", ["Mate", "Y'all", "Dude"], 1, "Y'all! \"Mate\" is British/Australian and \"dude\" is very California. 🏄"],
+    la1: ["What does LA stand for?", ["Los Angeles", "Lots of Avocados", "Look Around"], 0, "Los Angeles = \"the angels\" in Spanish. (But there ARE lots of avocados! 🥑)"],
+    la2: ["You win an Oscar! What do you say first?", ["\"I want to thank my mom!\"", "\"Where is the food?\"", "\"Can I go home now?\""], 0, "All answers are funny, but the classic Oscar speech starts with \"I want to thank...\" Now say yours! 🏆"],
+    la3: ["You're in LA and it's 15°C. What do people wear?", ["Shorts and flip-flops", "A puffer jacket and a scarf", "A swimsuit"], 1, "Puffer jacket! For people in LA, 15°C is \"freezing\". 🥶"],
+    pj1: ["Percy Jackson is the son of which god?", ["Zeus", "Poseidon", "Hades"], 1, "Poseidon, the god of the sea. That's why he can control water! 🌊"]
+  };
+  document.querySelectorAll("[data-pop]").forEach(b => {
+    const [q, o] = PQ[b.dataset.pop];
+    b.innerHTML = `<span class="tag">POP QUIZ!</span><p>${q}</p><div class="ch">${o.map((x, i) => `<button type="button" data-i="${i}">${x}</button>`).join("")}</div><div class="ex"></div>`;
+  });
+  document.addEventListener("click", e => {
+    const c = e.target.closest(".pop .ch button"); if (!c) return;
+    const box = c.closest(".pop"); if (box.classList.contains("done")) return;
+    const [, , a, ex] = PQ[box.dataset.pop];
+    box.querySelectorAll(".ch button").forEach((x, i) => x.classList.add(i === a ? "ok" : (x === c ? "no" : "")) );
+    if (+c.dataset.i === a) confetti(20);
+    box.querySelector(".ex").textContent = (+c.dataset.i === a ? "✅ Yes! " : "❌ Nope! ") + ex;
+    box.classList.add("done");
+  });
 
   // ---- Routing ----
   const ids = ["intro", "new-york", "nashville", "los-angeles", "percy", "here-and-there", "games"];
