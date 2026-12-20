@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Life in a Movie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bangers&family=Comic+Neue:wght@400;700&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0b0d;--ink:#f4efe6;--muted:#a59f95;--red:#c8102e;--gold:#e8c26a;--line:#2a2a30}
 *{box-sizing:border-box;min-width:0}
@@ -269,6 +269,58 @@ video.clip{width:100%;border-radius:16px;background:#000;max-height:560px}
 
 
 .credits{text-align:center;margin:60px auto 0;max-width:700px;color:var(--muted)}
+
+
+/* ===== COMIC BOOK THEME ===== */
+:root{--bg:#fff7e0;--ink:#111;--muted:#333;--red:#e63946;--gold:#ffd23f;--line:#111}
+body{background:#fff7e0 radial-gradient(#11111122 1.2px,transparent 1.3px) 0 0/14px 14px;color:#111;font-family:"Comic Neue",system-ui,sans-serif;font-weight:700}
+body::before,body::after{display:none}
+h1.big,.hero h2,h3,.feat h4,.lcard h4,.pcard h4,.star h4,.r66 h4,.flip h4,.diner h4,.final .score,.facts4 .card strong,.ffc strong,.split,nav .brand,.mc .f,.mc .b{font-family:Bangers,Anton,sans-serif!important;letter-spacing:.04em}
+h1.big{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--gold);-webkit-text-stroke:3px #111;text-shadow:6px 6px 0 #e63946}
+.presents,.starring,.tagline{color:#111}.tagline{font-family:"Comic Neue";font-style:normal;font-weight:700;background:#fff;border:3px solid #111;display:inline-block;padding:6px 14px;border-radius:14px;box-shadow:4px 4px 0 #111}
+#intro{background:#4cc9f0 repeating-conic-gradient(from 0deg at 50% 45%,#4cc9f0 0 10deg,#72d6f5 10deg 20deg)}
+.spot,.bars{display:none}
+.hero{border-bottom:5px solid #111}
+.hero h2{color:#fff;-webkit-text-stroke:3px #111;text-shadow:6px 6px 0 #111}
+.hero .sub{color:#111;font-family:"Comic Neue";font-style:normal;background:#fff;border:3px solid #111;border-radius:16px;padding:8px 14px;display:inline-block;box-shadow:4px 4px 0 #111}
+.act{color:#111;background:var(--gold);display:inline-block;padding:3px 10px;border:2px solid #111;transform:rotate(-2deg)}
+#new-york .hero{background:#4361ee radial-gradient(#ffffff33 2px,transparent 2.5px) 0 0/16px 16px}
+#nashville .hero{background:#f77f00 radial-gradient(#ffffff33 2px,transparent 2.5px) 0 0/16px 16px}
+#los-angeles .hero{background:#f72585 radial-gradient(#ffffff33 2px,transparent 2.5px) 0 0/16px 16px}
+#percy .hero{background:#06d6a0 radial-gradient(#ffffff33 2px,transparent 2.5px) 0 0/16px 16px}
+#here-and-there .hero{background:linear-gradient(100deg,#009b3a 50%,#1b2a6b 50%)}
+#games .hero{background:#e63946 radial-gradient(#ffffff33 2px,transparent 2.5px) 0 0/16px 16px!important}
+.hero .sky{opacity:.35}
+nav{background:#111}nav .brand{color:var(--gold)}
+nav a.tab{background:#fff;color:#111;border:2px solid #111}nav a.tab[aria-current=true]{background:var(--gold);color:#111;border-color:#111}
+h3{color:#111;font-size:40px}h3 span{color:var(--red)}
+.card,.feat,.game,.who,.lcard,.pcard,.reel,.yt,.ffc,.word,.r66,.diner,.lana,.map,.star,.photos figure,.memtop,.topics button,.chip,.btn,.opt,.mc .f,.mc .b,video.clip{border:3px solid #111!important;box-shadow:5px 5px 0 #111;border-radius:12px}
+.card,.feat,.game,.who,.word,.ffc{background:#fff;color:#111}
+.card>b,.feat .task b,.lcard .side b,.pcard .side b{color:var(--red)}
+.card p,.feat li,.word strong{color:#111}
+.word .def{color:#333}.word.open{background:var(--gold)}
+.feat .task{background:var(--gold);border:2px solid #111}
+.btn{background:var(--red);color:#fff;font-family:Bangers,sans-serif;font-size:22px;letter-spacing:.05em}.btn.ghost{background:#fff;color:#111}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:7px 7px 0 #111}
+.chip{background:#fff;color:#111}
+.photos figure{transform:rotate(-1deg)}.photos figure:nth-child(even){transform:rotate(1.2deg)}
+.photos figcaption{background:var(--gold);color:#111;top:auto;padding:4px 8px;margin:6px;border:2px solid #111;left:auto;right:auto;display:inline-block;position:absolute;bottom:0;font-family:Bangers;font-size:18px;letter-spacing:.04em}
+.gtop,.memtop{color:#111}.gtop b,.memtop b{color:var(--red)}
+.stmt,.who .clue{color:#111}
+.reveal{background:#fff7e0;color:#111;border-left:5px solid var(--red)}
+.who .opt,#qopts .opt{background:#4cc9f0!important;color:#111}
+.opt.right{box-shadow:0 0 0 5px var(--gold),5px 5px 0 #111}
+.note,.ytcap a,footer{color:#333}
+.ytcap{background:var(--gold);color:#111}
+.reel .tag{background:var(--gold);color:#111}.reel .tag em{color:var(--red)}.reel .open{background:#fff;color:#111}
+.lana,.lcard{color:#fff}.map{box-shadow:6px 6px 0 #111}
+.credits{color:#111}.credits .neon{color:var(--red);text-shadow:4px 4px 0 #111;font-family:Bangers!important}
+.warmup{background:#fff;border:3px solid #111;box-shadow:5px 5px 0 #111;color:#111}.warmup small{color:var(--red)}
+.stripnav button{background:var(--gold);color:#111;border:3px solid #111}
+.strip{background:#111}
+.facts4 .card strong{color:var(--red)}
+.topics button[aria-pressed=true]{background:var(--gold)}
+.r66 .txt{color:#111}
 
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.presents,h1.big,.tagline,.starring,.cta,.warmup{opacity:1}}
 </style>
