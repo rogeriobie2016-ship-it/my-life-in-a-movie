@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Life in a Movie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--ink:#f4efe6;--muted:#a59f95;--red:#c8102e;--gold:#e8c26a;--line:#2a2a30}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+/* film grain + vignette */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.07;
+ background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(4) infinite}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:49;background:radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.65))}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+
+/* top bar */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;gap:6px;align-items:center;padding:10px 16px;background:linear-gradient(#000c,#0000);flex-wrap:wrap}
+nav .brand{font:22px Anton,sans-serif;letter-spacing:.02em;margin-right:auto;color:var(--gold);text-decoration:none}
+nav a.tab{text-decoration:none;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#111a;min-height:40px;display:inline-flex;align-items:center}
+nav a.tab[aria-current=true]{background:var(--red);border-color:var(--red)}
+
+section.scene{display:none;min-height:100vh}
+section.scene.on{display:block;animation:fadein .9s ease}
+@keyframes fadein{from{opacity:0;filter:blur(6px)}to{opacity:1;filter:none}}
+
+/* OPENING */
+#intro{position:relative;display:none;place-items:center;text-align:center;padding:90px 20px 40px;overflow:hidden}
+#intro.on{display:grid}
+.bars{position:absolute;left:0;right:0;height:11vh;background:#000;z-index:2}
+.bars.t{top:0}.bars.b{bottom:0}
+.spot{position:absolute;inset:-20%;background:radial-gradient(circle at 50% 40%,#c8102e55,transparent 45%),radial-gradient(circle at 20% 80%,#e8c26a22,transparent 40%);animation:drift 12s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(4%,-3%) scale(1.08)}}
+.titlecard{position:relative;z-index:3;max-width:1000px}
+.presents{color:var(--muted);letter-spacing:.35em;font-size:13px;opacity:0;animation:rise 1.2s .3s forwards}
+h1.big{font:clamp(56px,12vw,150px)/.9 Anton,sans-serif;margin:.15em 0 .1em;text-transform:uppercase;opacity:0;animation:rise 1.4s 1s forwards;
+ background:linear-gradient(180deg,#fff 30%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px #e8c26a33}
+.tagline{font:italic 600 clamp(18px,2.6vw,28px)/1.3 "Playfair Display",serif;color:#e9dcc4;opacity:0;animation:rise 1.4s 2s forwards}
+.starring{margin-top:28px;color:var(--muted);font-size:14px;letter-spacing:.2em;opacity:0;animation:rise 1.2s 3s forwards}
+.starring b{color:var(--ink);letter-spacing:.08em;font-size:18px}
+.cta{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;opacity:0;animation:rise 1.2s 3.6s forwards}
+.btn{font:700 16px "DM Sans",sans-serif;cursor:pointer;border:0;border-radius:999px;padding:14px 24px;min-height:48px;background:var(--red);color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn.ghost{background:transparent;border:1px solid #fff5}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.warmup{margin:34px auto 0;max-width:620px;border:1px solid var(--line);border-radius:18px;padding:18px 22px;background:#ffffff08;opacity:0;animation:rise 1.2s 4.2s forwards}
+.warmup small{color:var(--gold);font-weight:700;letter-spacing:.12em}
+.warmup p{margin:.3em 0 0;font-size:20px}
+
+/* ACTS */
+.hero{position:relative;padding:120px 20px 40px;overflow:hidden}
+.hero .inner,.wrap{max-width:1240px;margin:0 auto;position:relative;z-index:2}
+.act{font-weight:700;letter-spacing:.3em;font-size:13px;color:var(--gold)}
+.hero h2{font:clamp(54px,10vw,120px)/.92 Anton,sans-serif;text-transform:uppercase;margin:.1em 0}
+.hero .sub{font:italic 600 clamp(18px,2.2vw,24px)/1.35 "Playfair Display",serif;color:#e9dcc4;max-width:720px}
+.hero .sky{position:absolute;inset:0;z-index:1;opacity:.9}
+#new-york .hero{background:linear-gradient(180deg,#0d1a33 0%,#14213d 55%,var(--bg) 100%)}
+#los-angeles .hero{background:linear-gradient(180deg,#ff7a45 0%,#c8325f 38%,#3b1752 72%,var(--bg) 100%)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{border:1px solid #fff3;border-radius:999px;padding:6px 12px;font-size:14px;background:#0004}
+
+.wrap{padding:10px 20px 80px}
+h3{font:30px/1.1 Anton,sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:40px 0 14px}
+h3 span{color:var(--gold)}
+
+/* reels: horizontal film strip */
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 4px 22px;
+ background:repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 28px) top/100% 10px no-repeat,repeating-linear-gradient(90deg,#000 0 14px,transparent 14px 28px) bottom/100% 10px no-repeat,#16161a;border-radius:12px}
+.reel{flex:0 0 min(340px,82vw);scroll-snap-align:center;background:#000;border-radius:14px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.reel .tag{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;font-weight:700;font-size:14px;background:#111}
+.reel .tag em{font-style:normal;color:var(--gold);letter-spacing:.15em;font-size:12px}
+.reel iframe{width:100%;height:600px;border:0;background:#fff;display:block}
+.reel .open{display:block;text-align:center;padding:10px;font-size:14px;color:var(--muted);text-decoration:none;border-top:1px solid var(--line)}
+.reel .open:hover{color:var(--ink)}
+.stripnav{display:flex;gap:10px;justify-content:flex-end;margin-top:-6px}
+.stripnav button{width:48px;height:48px;border-radius:50%;border:1px solid #fff4;background:#0006;color:#fff;font-size:20px;cursor:pointer}
+
+/* talk cards */
+.talk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.card{background:#16161a;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card>b{display:block;color:var(--gold);font-size:13px;letter-spacing:.12em;margin-bottom:6px}
+.card p{margin:0;font-size:19px;line-height:1.4}
+.words{display:flex;flex-wrap:wrap;gap:10px}
+.word{cursor:pointer;border:1px solid var(--line);background:#16161a;color:var(--ink);border-radius:14px;padding:12px 16px;font:inherit;text-align:left;min-height:48px}
+.word strong{font-size:18px}
+.word .def{display:block;max-height:0;overflow:hidden;color:var(--muted);font-size:15px;transition:max-height .4s}
+.word.open{border-color:var(--gold)}
+.word.open .def{max-height:120px;margin-top:4px}
+.note{color:var(--muted);font-size:14px;margin-top:12px}
+
+.next{display:flex;justify-content:space-between;gap:12px;margin-top:50px;flex-wrap:wrap}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:30px 20px 50px}
+
+
+/* HERE AND THERE */
+#here-and-there .hero{background:linear-gradient(100deg,#009b3a 0%,#0a6b3a 30%,#1b2a6b 70%,#b31942 100%)}
+.split{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin-top:20px;font:clamp(28px,5vw,54px)/1 Anton,sans-serif;text-transform:uppercase}
+.split .vs{font-size:.6em;color:var(--gold)}
+.split .us{text-align:right}
+/* game */
+.game{background:#16161a;border:1px solid var(--line);border-radius:20px;padding:22px;max-width:820px;margin:0 auto}
+.gtop{display:flex;justify-content:space-between;color:var(--muted);font-weight:700;font-size:14px;letter-spacing:.08em}
+.gtop b{color:var(--gold)}
+.prog{height:6px;background:#2a2a30;border-radius:9px;margin:10px 0 18px;overflow:hidden}.prog i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.stmt{font:clamp(22px,3.2vw,32px)/1.25 "DM Sans",sans-serif;font-weight:700;min-height:2.6em;margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.opt{font:700 18px "DM Sans",sans-serif;border-radius:16px;border:2px solid transparent;padding:16px 8px;min-height:72px;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;gap:4px}
+.opt span{font-size:30px;line-height:1}
+.opt.br{background:#0a7a3a}.opt.us{background:#1b2a6b}.opt.both{background:#5b2d82}
+.opt:disabled{cursor:default;opacity:.45}
+.opt.right{opacity:1;border-color:var(--gold);box-shadow:0 0 0 4px #e8c26a55}
+.reveal{margin-top:16px;border-radius:14px;padding:14px 16px;background:#0e0e12;border-left:4px solid var(--gold);display:none;font-size:17px}
+.reveal.show{display:block;animation:fadein .5s}
+.reveal strong{color:var(--gold)}
+.gnext{margin-top:14px;display:none}
+.final{text-align:center;display:none}
+.final .score{font:72px/1 Anton,sans-serif;color:var(--gold)}
+/* compare flip cards */
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.topics button{font:700 15px "DM Sans",sans-serif;border:1px solid var(--line);background:#16161a;color:var(--ink);border-radius:999px;padding:10px 16px;min-height:44px;cursor:pointer}
+.topics button[aria-pressed=true]{background:var(--gold);color:#111;border-color:var(--gold)}
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.flip{perspective:1000px;cursor:pointer;min-height:230px;border:0;background:none;padding:0;color:inherit;font:inherit;text-align:left}
+.flip .in{position:relative;width:100%;height:100%;min-height:230px;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:20px;display:flex;flex-direction:column;justify-content:center}
+.flip .f{background:linear-gradient(135deg,#0a7a3a,#0a5a2e);}
+.flip .b{background:linear-gradient(135deg,#1b2a6b,#2a1747);transform:rotateY(180deg)}
+.flip small{font-weight:700;letter-spacing:.14em;font-size:12px;opacity:.85}
+.flip h4{font:26px/1.05 Anton,sans-serif;text-transform:uppercase;margin:.2em 0 .3em}
+.flip p{margin:0;font-size:17px;line-height:1.4}
+.flip .hint{margin-top:auto;padding-top:10px;font-size:13px;opacity:.7}
+/* false friends */
+.ff{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.ffc{border:1px dashed #e8c26a88;border-radius:16px;padding:16px;background:#16161a;cursor:pointer;color:var(--ink);font:inherit;text-align:left;min-height:120px}
+.ffc strong{font:26px Anton,sans-serif;letter-spacing:.02em}
+.ffc .q{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.ffc .a{display:none;margin-top:8px;font-size:16px}
+.ffc.open{border-style:solid}.ffc.open .a{display:block;animation:fadein .4s}.ffc.open .q{display:none}
+.ffc .a b{color:#ff6b7f}.ffc .a i{color:#7be0a0;font-style:normal;font-weight:700}
+.confetti{position:fixed;top:-20px;width:10px;height:14px;z-index:60;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+
+
+/* LANA'S LA */
+.lana{margin-top:50px;border-radius:24px;overflow:hidden;background:linear-gradient(160deg,#1a0f1f,#2b1630 55%,#0f2a33);border:1px solid #ff8fb355}
+.lana .head{padding:30px 24px 10px;text-align:center}
+.neon{font:clamp(44px,8vw,84px)/1 "Playfair Display",serif;font-style:italic;font-weight:600;color:#ffd6e5;text-shadow:0 0 6px #ff4f9a,0 0 18px #ff4f9a,0 0 40px #ff4f9a;animation:flick 6s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.6}}
+.lana .head p{color:#e9cfe0;max-width:640px;margin:10px auto 0}
+.route{display:flex;gap:0;overflow-x:auto;padding:24px 20px 8px;position:relative;scroll-snap-type:x mandatory}
+.stop{flex:1 0 120px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:8px;background:none;border:0;color:#f4efe6;cursor:pointer;font:700 14px "DM Sans",sans-serif;position:relative;padding:0 6px;min-height:44px}
+.stop::before{content:"";position:absolute;top:22px;left:0;right:0;height:3px;background:repeating-linear-gradient(90deg,#ffd6e5 0 10px,transparent 10px 18px);z-index:0}
+.stop:first-child::before{left:50%}.stop:last-child::before{right:50%}
+.stop .dot{width:46px;height:46px;border-radius:50%;background:#2b1630;border:3px solid #ff8fb3;display:grid;place-items:center;font-size:20px;position:relative;z-index:1;transition:transform .3s}
+.stop[aria-pressed=true] .dot{background:#ff4f9a;transform:scale(1.15);box-shadow:0 0 20px #ff4f9a}
+.lcard{margin:10px 20px 24px;background:#0008;border-radius:18px;padding:22px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;animation:fadein .5s}
+@media(max-width:760px){.lcard{grid-template-columns:1fr}}
+.lcard h4{font:34px/1 Anton,sans-serif;text-transform:uppercase;margin:0 0 4px}
+.lcard .where{color:#ff8fb3;font-weight:700;font-size:14px;letter-spacing:.06em;margin-bottom:12px}
+.lcard ul{margin:0;padding-left:20px}.lcard li{margin:6px 0}
+.lcard .side{background:#ffffff0d;border-radius:14px;padding:16px}
+.lcard .side b{display:block;color:#ffd6e5;font-size:13px;letter-spacing:.12em;margin-bottom:6px}
+.lcard .slot{border:2px dashed #ff8fb377;border-radius:12px;padding:16px;text-align:center;color:#e9cfe0;font-size:14px;margin-top:12px}
+.lcard a.yt{display:inline-flex;margin-top:12px}
+/* diner roleplay */
+.diner{margin:0 20px 24px;background:#f4efe6;color:#1b1b1b;border-radius:18px;padding:20px;background-image:repeating-linear-gradient(45deg,#0000 0 18px,#e6394611 18px 36px)}
+.diner h4{font:28px Anton,sans-serif;text-transform:uppercase;margin:0 0 10px;color:#c8102e}
+.line{display:flex;gap:10px;margin:8px 0;align-items:flex-start}
+.line .who{flex:none;font-weight:700;width:86px;color:#555}
+.line .say{background:#fff;border-radius:14px;padding:8px 12px;box-shadow:0 1px 0 #0002;cursor:pointer;border:0;font:inherit;text-align:left;color:inherit}
+.line.you .say{background:#ffd6e5}
+.diner small{color:#555}
+
+
+/* PERCY */
+#percy .hero{background:radial-gradient(circle at 80% 20%,#1f6fb2 0,#0b2b4a 45%,var(--bg) 100%)}
+.map{position:relative;aspect-ratio:16/9;max-height:560px;width:100%;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 40%,#16324f,#0a1a2b);border:1px solid #3b6ea155}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-100%);background:none;border:0;cursor:pointer;color:#fff;display:flex;flex-direction:column;align-items:center;font:700 13px "DM Sans",sans-serif;text-shadow:0 1px 4px #000;min-width:44px;min-height:44px}
+.pin .bolt{width:40px;height:40px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#1f6fb2;border:3px solid #9fd3ff;display:grid;place-items:center;box-shadow:0 0 0 0 #9fd3ff88;animation:pulse 2.2s infinite}
+.pin .bolt span{transform:rotate(45deg);font-size:18px}
+.pin[aria-pressed=true] .bolt{background:#e8c26a;border-color:#fff}
+@keyframes pulse{70%{box-shadow:0 0 0 14px #9fd3ff00}100%{box-shadow:0 0 0 0 #9fd3ff00}}
+.pcard{margin-top:18px;background:#0e1a29;border:1px solid #3b6ea155;border-radius:18px;padding:22px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;animation:fadein .5s}
+@media(max-width:760px){.pcard{grid-template-columns:1fr}}
+.pcard h4{font:34px/1 Anton,sans-serif;text-transform:uppercase;margin:0}
+.pcard .src{display:inline-block;margin:8px 0 12px;font-size:13px;font-weight:700;color:#9fd3ff;letter-spacing:.06em}
+.pcard ul{margin:0;padding-left:20px}.pcard li{margin:6px 0}
+.pcard .side{background:#ffffff0a;border-radius:14px;padding:16px}
+.pcard .side b{display:block;color:#9fd3ff;font-size:13px;letter-spacing:.12em;margin:0 0 6px}
+.slot{border:2px dashed #ffffff44;border-radius:12px;padding:16px;text-align:center;color:var(--muted);font-size:14px;margin-top:12px}
+/* route 66 */
+.r66{margin-top:40px;border-radius:24px;overflow:hidden;display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);background:#f2e6cf;color:#1d1a16}
+@media(max-width:700px){.r66{grid-template-columns:1fr}}
+.r66 .shield{display:grid;place-items:center;background:#1d1a16;padding:24px}
+.r66 .shield svg{width:180px;max-width:100%}
+.r66 .txt{padding:24px}
+.r66 h4{font:clamp(32px,5vw,48px)/1 Anton,sans-serif;text-transform:uppercase;margin:0 0 6px}
+.r66 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin:14px 0}
+.r66 .facts div{background:#fff;border-radius:12px;padding:10px 12px}
+.r66 .facts strong{display:block;font:28px Anton,sans-serif;color:#b3261e}
+.r66 p{margin:.4em 0}
+.r66 .slot{color:#6b5f50;border-color:#1d1a1644}
+.road{height:46px;background:#2b2b2b;position:relative;overflow:hidden;grid-column:1/-1}
+.road::after{content:"";position:absolute;left:0;right:0;top:21px;height:4px;background:repeating-linear-gradient(90deg,#f2c94c 0 40px,transparent 40px 80px);animation:drive 1.2s linear infinite}
+@keyframes drive{to{transform:translateX(-80px)}}
+.road .car{position:absolute;top:4px;left:8%;font-size:30px;z-index:2;transform:scaleX(-1)}
+
+
+/* NASHVILLE */
+#nashville .hero{background:linear-gradient(180deg,#3a1d0e 0%,#7a3b12 40%,#2a140a 75%,var(--bg) 100%)}
+.facts4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}
+.facts4 .card strong{display:block;font:40px/1 Anton,sans-serif;color:var(--gold);margin-bottom:6px}
+.stars{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.star{border-radius:20px;padding:22px;position:relative;overflow:hidden;min-height:260px;display:flex;flex-direction:column}
+.star:nth-child(1){background:linear-gradient(150deg,#f7b2d0,#b83e7a)}
+.star:nth-child(2){background:linear-gradient(150deg,#7ad0ff,#3a3ab8)}
+.star:nth-child(3){background:linear-gradient(150deg,#e8c26a,#a3541a)}
+.star .em{font-size:44px}
+.star h4{font:34px/1 Anton,sans-serif;text-transform:uppercase;margin:.3em 0 .2em;color:#fff}
+.star .k{font-weight:700;font-size:13px;letter-spacing:.1em;color:#fffc}
+.star ul{margin:10px 0 0;padding-left:18px;color:#fff}.star li{margin:5px 0}
+.who{background:#16161a;border:1px solid var(--line);border-radius:20px;padding:22px;max-width:820px;margin:0 auto}
+.who .clue{font:700 clamp(20px,3vw,28px)/1.3 "DM Sans",sans-serif;margin:6px 0 16px;min-height:2.6em}
+.who .opts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.who .opt{background:#2a2a30}
+
+
+/* PHOTOS + FEATURES */
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px}
+.photos figure{margin:0;border-radius:14px;overflow:hidden;background:#000;position:relative;cursor:zoom-in;aspect-ratio:3/4}
+.photos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.photos figure:hover img{transform:scale(1.06)}
+.photos figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 12px 10px;font-size:14px;font-weight:700;background:linear-gradient(transparent,#000d)}
+.feat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:center;margin:34px 0;padding:24px;border-radius:22px;background:#16161a;border:1px solid var(--line)}
+.feat:nth-of-type(even){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}.feat:nth-of-type(even) .ftxt{order:2}
+@media(max-width:800px){.feat,.feat:nth-of-type(even){grid-template-columns:1fr}.feat:nth-of-type(even) .ftxt{order:0}}
+.feat h4{font:clamp(34px,5vw,52px)/1 Anton,sans-serif;text-transform:uppercase;margin:.15em 0 .3em}
+.feat ul{margin:0;padding-left:20px}.feat li{margin:7px 0}
+.feat .task{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:#ffffff0a}.feat .task b{color:var(--gold);font-size:13px;letter-spacing:.1em;margin-right:6px}
+.fmed{display:grid;gap:12px}
+.fmed .photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+.yt{border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line)}
+.ytbox{aspect-ratio:16/9}.ytbox iframe{width:100%;height:100%;border:0;display:block}
+.ytcap{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;font-size:14px}.ytcap b{margin-right:auto}.ytcap a{color:var(--muted)}
+video.clip{width:100%;border-radius:16px;background:#000;max-height:560px}
+.lcard img.lp{width:100%;border-radius:12px;margin-top:12px;max-height:340px;object-fit:cover}
+.pcard img.pp{width:100%;border-radius:12px;margin-top:12px;max-height:300px;object-fit:cover}
+#lightbox{position:fixed;inset:0;background:#000e;z-index:80;display:none;place-items:center;padding:20px;cursor:zoom-out}
+#lightbox.on{display:grid}#lightbox img{max-width:100%;max-height:88vh;border-radius:10px}#lightbox p{color:#fff;text-align:center;margin:10px 0 0;font-weight:700}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}
+@media(max-width:600px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.mc{aspect-ratio:3/4;perspective:800px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit}
+.mc .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.mc.up .in,.mc.done .in{transform:rotateY(180deg)}
+.mc .f,.mc .b{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;display:grid;place-items:center;overflow:hidden}
+.mc .f{background:repeating-linear-gradient(45deg,#c8102e 0 12px,#a00c24 12px 24px);font:28px Anton,sans-serif;color:#fff;border:3px solid var(--gold)}
+.mc .b{transform:rotateY(180deg);background:#f4efe6;color:#111;padding:8px;text-align:center;font:clamp(15px,2.2vw,22px)/1.1 Anton,sans-serif;text-transform:uppercase}
+.mc .b img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.mc.done .b{box-shadow:0 0 0 4px var(--gold) inset}
+.memtop{display:flex;justify-content:center;gap:24px;font-weight:700;color:var(--muted);margin-bottom:14px}.memtop b{color:var(--gold)}
+
+
+.credits{text-align:center;margin:60px auto 0;max-width:700px;color:var(--muted)}
+
+@media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}.presents,h1.big,.tagline,.starring,.cta,.warmup{opacity:1}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="brand" href="#intro">MY LIFE IN A MOVIE</a>
+  <a class="tab" href="#intro">Opening</a>
+  <a class="tab" href="#new-york">Act I · New York</a>
+  <a class="tab" href="#nashville">Act II · Nashville</a>
+  <a class="tab" href="#los-angeles">Act III · Los Angeles</a>
+  <a class="tab" href="#percy">Percy Jackson</a>
+  <a class="tab" href="#here-and-there">Here &amp; There</a>
+  <a class="tab" href="#games">Games</a>
+</nav>
+
+<!-- ========== OPENING ========== -->
+<section class="scene" id="intro">
+  <div class="spot"></div>
+  <div class="bars t"></div><div class="bars b"></div>
+  <div class="titlecard">
+    <div class="presents">A TRUE STORY PRODUCTION PRESENTS</div>
+    <h1 class="big">My Life<br>in a Movie</h1>
+    <div class="tagline">The favorite places I visited in the US<br>that made me feel in a movie</div>
+    <div class="starring">STARRING<br><b>ROGÉRIO</b></div>
+    <div class="cta">
+      <a class="btn" href="#new-york">▶ Roll the film</a>
+    </div>
+    <div class="warmup">
+      <small>WARM-UP</small>
+      <p>If your life were a movie, what genre would it be? Comedy, adventure, musical, mystery…?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ACT I: NEW YORK ========== -->
+<section class="scene" id="new-york">
+  <header class="hero">
+    <svg class="sky" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="#060b17">
+        <rect x="0" y="260" width="70" height="140"/><rect x="70" y="220" width="50" height="180"/><rect x="125" y="280" width="80" height="120"/>
+        <rect x="210" y="190" width="60" height="210"/><rect x="275" y="240" width="70" height="160"/>
+        <!-- Empire State -->
+        <rect x="360" y="170" width="90" height="230"/><rect x="375" y="130" width="60" height="40"/><rect x="390" y="95" width="30" height="35"/><rect x="402" y="40" width="6" height="55"/>
+        <rect x="460" y="230" width="70" height="170"/><rect x="535" y="270" width="60" height="130"/>
+        <!-- Chrysler -->
+        <rect x="600" y="180" width="70" height="220"/><path d="M605 180 L635 100 L665 180Z"/><rect x="633" y="60" width="4" height="45"/>
+        <rect x="680" y="250" width="80" height="150"/><rect x="765" y="210" width="60" height="190"/><rect x="830" y="150" width="70" height="250"/>
+        <rect x="905" y="260" width="80" height="140"/><rect x="990" y="200" width="60" height="200"/><rect x="1055" y="270" width="145" height="130"/>
+      </g>
+      <g fill="#f4d27a" opacity=".55">
+        <rect x="380" y="190" width="6" height="8"/><rect x="400" y="210" width="6" height="8"/><rect x="420" y="230" width="6" height="8"/><rect x="615" y="220" width="6" height="8"/><rect x="645" y="260" width="6" height="8"/><rect x="845" y="180" width="6" height="8"/><rect x="870" y="230" width="6" height="8"/><rect x="225" y="220" width="6" height="8"/><rect x="1005" y="240" width="6" height="8"/>
+      </g>
+    </svg>
+    <div class="inner">
+      <div class="act">ACT I</div>
+      <h2>New York</h2>
+      <div class="sub">The city that never sleeps, and the most filmed city in the world.</div>
+      <div class="chips"><span class="chip">🎄 Holidays in the city</span><span class="chip">🎭 Broadway</span><span class="chip">🕸️ Spider-Man</span><span class="chip">🧳 Home Alone 2</span><a class="chip" href="#percy">⚡ Percy Jackson</a></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <h3>Now showing: <span>my New York</span></h3>
+    <div class="strip" id="strip-ny"></div>
+    <div class="stripnav"><button data-strip="strip-ny" data-dir="-1" aria-label="Previous">‹</button><button data-strip="strip-ny" data-dir="1" aria-label="Next">›</button></div>
+
+
+    <h3>My <span>New York</span></h3>
+<div class="photos"><figure><img loading="lazy" src="img/ny-2.jpg" alt="Statue of Liberty"><figcaption>Statue of Liberty</figcaption></figure><figure><img loading="lazy" src="img/ny-1.jpg" alt="Manhattan from the Empire State"><figcaption>Manhattan from the Empire State</figcaption></figure><figure><img loading="lazy" src="img/ny-3.jpg" alt="Central Park in the snow"><figcaption>Central Park in the snow</figcaption></figure><figure><img loading="lazy" src="img/ny-4.jpg" alt="Central Park skyline"><figcaption>Central Park skyline</figcaption></figure><figure><img loading="lazy" src="img/ny-5.jpg" alt="Brooklyn Bridge at sunset"><figcaption>Brooklyn Bridge at sunset</figcaption></figure><figure><img loading="lazy" src="img/ny-6.jpg" alt="Brooklyn Bridge"><figcaption>Brooklyn Bridge</figcaption></figure></div><div class="feat"><div class="ftxt"><div class="act">NEW YORK · 1931</div><h4>Empire State Building</h4><ul><li>It opened in 1931 and has 102 floors. For almost 40 years it was the tallest building in the world.</li><li>It was built in only about 13 months!</li><li>Famous scenes: <i>King Kong</i> (1933) climbs it, and in <i>Percy Jackson</i>, Mount Olympus is on the secret 600th floor.</li><li>Inside there is a museum wall with hundreds of movies filmed there.</li></ul><p class="task"><b>YOUR TURN</b> Would you go up to the top? Are you afraid of heights?</p></div><div class="fmed"><div class="photos"><figure><img loading="lazy" src="img/esb-2.jpg" alt="The view from the top"><figcaption>The view from the top</figcaption></figure><figure><img loading="lazy" src="img/esb-1.jpg" alt="The movie wall inside"><figcaption>The movie wall inside</figcaption></figure></div></div></div><div class="feat"><div class="ftxt"><div class="act">NEW YORK · GOSSIP GIRL</div><h4>Grand Central Terminal</h4><ul><li>The most famous train station in New York opened in 1913.</li><li>In the first scene of <i>Gossip Girl</i> (2007), Serena comes back to Manhattan by train and walks through Grand Central.</li><li>Look up! The ceiling is painted with stars and constellations, but they are painted backwards.</li><li>There is a "Whispering Gallery": you whisper into a corner and a person in the other corner can hear you!</li></ul><p class="task"><b>YOUR TURN</b> "Spotted!" Gossip Girl is all about secrets. What does "spotted" mean?</p></div><div class="fmed"><div class="yt"><div class="ytbox"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/Xv_knp2mOuk?rel=0" title="Gossip Girl: Serena returns (Pilot)" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="ytcap"><b>🎬 Gossip Girl: Serena returns (Pilot)</b><a href="https://www.youtube.com/watch?v=Xv_knp2mOuk" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div></div></div>
+    <h3>Let's <span>talk</span></h3>
+    <div class="talk">
+      <div class="card"><b>GUESS THE MOVIE</b><p>Which movies do you think were filmed in these places?</p></div>
+      <div class="card"><b>YOUR TURN</b><p>Which of these places would you visit first? Why?</p></div>
+      <div class="card"><b>HERE AND THERE</b><p>Is there a city in Brazil that feels like a movie set? Which one?</p></div>
+    </div>
+
+    <h3>Words from <span>the Big Apple</span></h3>
+    <div class="words" data-words="ny"></div>
+    <div class="note">Tap a word to see what it means.</div>
+
+    <div class="next"><a class="btn ghost" href="#intro">‹ Opening</a><a class="btn" href="#nashville">Next: Nashville ›</a></div>
+  </div>
+</section>
+
+
+<!-- ========== ACT II: NASHVILLE ========== -->
+<section class="scene" id="nashville">
+  <header class="hero">
+    <svg class="sky" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="#1a0b05">
+        <rect x="0" y="300" width="1200" height="100"/>
+        <!-- guitar -->
+        <g transform="translate(930 120) rotate(25)"><ellipse cx="0" cy="150" rx="70" ry="80"/><ellipse cx="0" cy="60" rx="52" ry="58"/><rect x="-9" y="-140" width="18" height="170"/><rect x="-16" y="-175" width="32" height="40" rx="6"/></g>
+        <!-- Batman building -->
+        <rect x="300" y="150" width="80" height="150"/><path d="M300 150 L300 95 L318 120 L318 150Z M380 150 L380 95 L362 120 L362 150Z"/>
+        <rect x="160" y="220" width="60" height="80"/><rect x="225" y="200" width="55" height="100"/><rect x="400" y="230" width="70" height="70"/><rect x="480" y="210" width="60" height="90"/>
+      </g>
+      <g fill="#ffcf7a" opacity=".6"><circle cx="330" cy="200" r="3"/><circle cx="350" cy="230" r="3"/><circle cx="190" cy="250" r="3"/><circle cx="500" cy="240" r="3"/></g>
+    </svg>
+    <div class="inner">
+      <div class="act">ACT II</div>
+      <h2>Nashville</h2>
+      <div class="sub">"Music City": the capital of country music, where songwriters come to become stars.</div>
+      <div class="chips"><span class="chip">🎸 Country music</span><span class="chip">🤠 Honky-tonks</span><span class="chip">⭐ Dolly · Miley · Taylor</span><a class="chip" href="#percy">🏛️ The Parthenon</a></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <h3>My <span>Nashville</span></h3><div class="photos"><figure><img loading="lazy" src="img/nash-4.jpg" alt="Me at the Parthenon"><figcaption>Me at the Parthenon</figcaption></figure><figure><img loading="lazy" src="img/nash-3.jpg" alt="The Parthenon at night"><figcaption>The Parthenon at night</figcaption></figure><figure><img loading="lazy" src="img/nash-5.jpg" alt="A honky-tonk on Broadway"><figcaption>A honky-tonk on Broadway</figcaption></figure><figure><img loading="lazy" src="img/nash-1.jpg" alt="Wall of country stars"><figcaption>Wall of country stars</figcaption></figure><figure><img loading="lazy" src="img/nash-2.jpg" alt="Who is Taylor Swift?"><figcaption>Who is Taylor Swift?</figcaption></figure></div>
+    <h3>Why is Nashville <span>Music City?</span></h3>
+    <div class="facts4">
+      <div class="card"><strong>1925</strong><p>The <b>Grand Ole Opry</b> started as a radio show. It's still on the air today: the longest-running radio show in American history.</p></div>
+      <div class="card"><strong>1892</strong><p>The <b>Ryman Auditorium</b> was built. People call it "the Mother Church of Country Music".</p></div>
+      <div class="card"><strong>Music Row</strong><p>A neighborhood full of record labels and studios. Elvis Presley recorded hundreds of songs at RCA Studio B there.</p></div>
+      <div class="card"><strong>Broadway</strong><p>The main street is full of <b>honky-tonks</b>: bars with live music all day and all night, for free!</p></div>
+    </div>
+
+    <h3>Starring: <span>the stars of Nashville</span></h3>
+    <div class="stars">
+      <div class="star"><div class="em">🦋</div><h4>Dolly Parton</h4><div class="k">THE QUEEN OF COUNTRY</div>
+        <ul><li>Born in Tennessee in 1946, in a poor family with 12 children.</li>
+        <li>She moved to Nashville the day after she finished high school.</li>
+        <li>She wrote "Jolene" and "I Will Always Love You" (later a huge hit for Whitney Houston).</li>
+        <li>She has her own theme park: Dollywood!</li></ul></div>
+      <div class="star"><div class="em">🎤</div><h4>Miley Cyrus</h4><div class="k">BORN IN NASHVILLE</div>
+        <ul><li>Born in Nashville in 1992. Her dad, Billy Ray Cyrus, is a country singer.</li>
+        <li>She became famous as <b>Hannah Montana</b> on Disney Channel.</li>
+        <li>Her godmother is... Dolly Parton! Dolly even played "Aunt Dolly" on the show.</li></ul></div>
+      <div class="star"><div class="em">💌</div><h4>Taylor Swift</h4><div class="k">STARTED IN NASHVILLE</div>
+        <ul><li>Born in Pennsylvania in 1989.</li>
+        <li>At 14, her family moved near Nashville so she could become a country singer.</li>
+        <li>She was discovered singing at the tiny <b>Bluebird Cafe</b>.</li>
+        <li>She started in country music, then became a pop superstar.</li></ul></div>
+    </div>
+
+    <h3>Game: <span>who's the star?</span></h3>
+    <div class="who">
+      <div class="gtop"><span>CLUE <b id="wnum">1</b> / <span id="wtot"></span></span><span>SCORE <b id="wscore">0</b></span></div>
+      <p class="clue" id="wclue"></p>
+      <div class="opts" id="wopts"></div>
+      <div class="reveal" id="wrev"></div>
+      <button class="btn gnext" id="wnext" type="button">Next clue ›</button>
+    </div>
+
+    <h3>Words from <span>Music City</span></h3>
+    <div class="words" data-words="nash"></div>
+    <div class="note">Tap a word to see what it means.</div>
+
+    <h3>Let's <span>talk</span></h3>
+    <div class="talk">
+      <div class="card"><b>MUSIC</b><p>Do you like country music? What kind of music do you listen to?</p></div>
+      <div class="card"><b>HERE AND THERE</b><p>Brazil has <i>música sertaneja</i>. How is it similar to American country music?</p></div>
+      <div class="card"><b>DREAM</b><p>If you could sing on any stage in the world, which one would it be?</p></div>
+    </div>
+
+    <div class="next"><a class="btn ghost" href="#new-york">‹ New York</a><a class="btn" href="#los-angeles">Next: Los Angeles ›</a></div>
+  </div>
+</section>
+
+<!-- ========== ACT III: LOS ANGELES ========== -->
+<section class="scene" id="los-angeles">
+  <header class="hero">
+    <svg class="sky" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="840" cy="250" r="110" fill="#ffd27a" opacity=".55"/>
+      <path d="M0 330 Q200 240 380 300 T760 280 T1200 300 V400 H0Z" fill="#2a0f3a"/>
+      <g fill="#14061d">
+        <rect x="0" y="360" width="1200" height="40"/>
+        <rect x="130" y="210" width="7" height="160"/><path d="M133 212 q-50 -5 -70 25 q35 -18 70 -22 q-30 15 -40 45 q30 -35 42 -45 q10 25 35 45 q-5 -30 -30 -48 q40 0 70 20 q-25 -30 -77 -20z"/>
+        <rect x="1020" y="180" width="7" height="190"/><path d="M1023 182 q-50 -5 -70 25 q35 -18 70 -22 q-30 15 -40 45 q30 -35 42 -45 q10 25 35 45 q-5 -30 -30 -48 q40 0 70 20 q-25 -30 -77 -20z"/>
+        <rect x="1080" y="230" width="6" height="140"/><path d="M1083 232 q-40 -4 -56 20 q28 -14 56 -18 q-24 12 -32 36 q24 -28 34 -36 q8 20 28 36 q-4 -24 -24 -38 q32 0 56 16 q-20 -24 -62 -16z"/>
+      </g>
+    </svg>
+    <div class="inner">
+      <div class="act">ACT III</div>
+      <h2>Los Angeles</h2>
+      <div class="sub">Where the movies are made: palm trees, beaches and the most famous sign in the world.</div>
+      <div class="chips"><span class="chip">🎬 Hollywood</span><span class="chip">⭐ Walk of Fame</span><span class="chip">🌊 Santa Monica</span><span class="chip">🛹 Venice Beach</span><span class="chip">🌮 Mexican roots</span><span class="chip">🌹 Lana Del Rey</span><a class="chip" href="#route66">🛣️ Route 66</a><a class="chip" href="#percy">⚡ Percy Jackson</a></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+
+    <h3>My <span>Los Angeles</span></h3><div class="photos"><figure><img loading="lazy" src="img/smp-1.jpg" alt="Santa Monica Pier"><figcaption>Santa Monica Pier</figcaption></figure><figure><img loading="lazy" src="img/smp-5.jpg" alt="Pacific Park"><figcaption>Pacific Park</figcaption></figure><figure><img loading="lazy" src="img/smp-3.jpg" alt="Venice Beach"><figcaption>Venice Beach</figcaption></figure><figure><img loading="lazy" src="img/venice-3.jpg" alt="The Venice canals"><figcaption>The Venice canals</figcaption></figure><figure><img loading="lazy" src="img/innout-1.jpg" alt="In-N-Out Burger"><figcaption>In-N-Out Burger</figcaption></figure><figure><img loading="lazy" src="img/smp-2.jpg" alt="The Pacific Ocean"><figcaption>The Pacific Ocean</figcaption></figure></div><div class="feat"><div class="ftxt"><div class="act">LOS ANGELES · LA LA LAND</div><h4>Griffith Observatory</h4><ul><li>It opened in 1935 on a hill above Los Angeles, and it is free to visit!</li><li>From the top you can see the whole city and the Hollywood sign.</li><li>In <i>La La Land</i> (2016), Mia and Sebastian dance and float inside the planetarium. The movie won 6 Oscars.</li><li>It is also in <i>Rebel Without a Cause</i> (1955), and there is a statue of James Dean there.</li></ul><p class="task"><b>YOUR TURN</b> Mia and Sebastian dance in the stars. What is your dream place to dance?</p></div><div class="fmed"><div class="yt"><div class="ytbox"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/m5zdEQHuxOY?rel=0" title="La La Land: the planetarium scene" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><div class="ytcap"><b>🎬 La La Land: the planetarium scene</b><a href="https://www.youtube.com/watch?v=m5zdEQHuxOY" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div><div class="photos"><figure><img loading="lazy" src="img/griffith-3.jpg" alt="The Hollywood sign behind me"><figcaption>The Hollywood sign behind me</figcaption></figure><figure><img loading="lazy" src="img/griffith-2.jpg" alt="Sunset at Griffith"><figcaption>Sunset at Griffith</figcaption></figure></div></div></div><div class="photos" style="margin-top:-14px"><figure><img loading="lazy" src="img/griffith-5.jpg" alt="The painted ceiling"><figcaption>The painted ceiling</figcaption></figure><figure><img loading="lazy" src="img/griffith-7.jpg" alt="The Tesla coil"><figcaption>The Tesla coil</figcaption></figure><figure><img loading="lazy" src="img/griffith-4.jpg" alt="Hollywood sign at sunset"><figcaption>Hollywood sign at sunset</figcaption></figure><figure style="cursor:default"><video class="clip" src="img/griffith.mp4" muted loop playsinline autoplay style="width:100%;height:100%;object-fit:cover;border-radius:0"></video><figcaption>LA lights at night</figcaption></figure></div><div class="feat"><div class="ftxt"><div class="act">LOS ANGELES · THE OSCARS</div><h4>Academy Museum</h4><ul><li>The museum of the Academy, the people who give the <b>Oscars</b>. It opened in 2021.</li><li>You can see a real Oscar statuette and say your own "thank you" speech!</li><li>There was a <i>Barbie</i> (2023) exhibition with the pink Corvette and the Dreamhouse.</li><li>And a <i>Jaws</i> exhibition for the movie’s 50th birthday: <i>Jaws</i> (1975) was the first summer blockbuster.</li></ul><p class="task"><b>YOUR TURN</b> Give your Oscar speech in English: "I want to thank..."</p></div><div class="fmed"><div class="photos"><figure><img loading="lazy" src="img/movies-6.jpg" alt="Oscars! Oscars!"><figcaption>Oscars! Oscars!</figcaption></figure><figure><img loading="lazy" src="img/movies-2.jpg" alt="A real Oscar"><figcaption>A real Oscar</figcaption></figure><figure><img loading="lazy" src="img/movies-5.jpg" alt="Barbie’s pink Corvette"><figcaption>Barbie’s pink Corvette</figcaption></figure><figure><img loading="lazy" src="img/movies-4.jpg" alt="The Barbie Dreamhouse"><figcaption>The Barbie Dreamhouse</figcaption></figure></div><video class="clip" src="img/jaws.mp4" controls muted playsinline poster=""></video></div></div><div class="feat"><div class="ftxt"><div class="act">LOS ANGELES · COLLEGE LIFE</div><h4>UCLA and USC</h4><ul><li>In the US, "college" means university (remember the false friend!).</li><li>UCLA and USC are big rivals, especially in American football.</li><li>USC has one of the most famous film schools in the world. George Lucas, the creator of <i>Star Wars</i>, studied there.</li><li>UCLA’s Royce Hall appears in lots of movies and TV shows about college.</li></ul><p class="task"><b>YOUR TURN</b> Would you like to study in the USA? What would you study?</p></div><div class="fmed"><div class="photos"><figure><img loading="lazy" src="img/ucla-4.jpg" alt="Royce Hall, UCLA"><figcaption>Royce Hall, UCLA</figcaption></figure><figure><img loading="lazy" src="img/ucla-5.jpg" alt="The UCLA library"><figcaption>The UCLA library</figcaption></figure><figure><img loading="lazy" src="img/usc-1.jpg" alt="USC"><figcaption>USC</figcaption></figure><figure><img loading="lazy" src="img/usc-2.jpg" alt="Tommy Trojan, USC"><figcaption>Tommy Trojan, USC</figcaption></figure></div></div></div>
+    <div class="feat"><div class="ftxt"><div class="act">LOS ANGELES · TEEN VOGUE</div><h4>Celebrities I saw</h4><ul><li>At a Teen Vogue event in LA, I saw some famous people up close!</li><li>In LA you can see celebrities at events, restaurants, or even at the supermarket.</li></ul><p class="task"><b>YOUR TURN</b> Which celebrity would you like to meet? What would you say to them in English?</p></div><div class="fmed"><div class="reel" style="flex:none;width:100%;max-width:420px;margin:0 auto"><iframe loading="lazy" src="https://www.instagram.com/p/DO2V3VTEffE/embed/" title="Celebrities I saw: Teen Vogue" allowtransparency="true" allow="encrypted-media; fullscreen" style="height:640px"></iframe><a class="open" href="https://www.instagram.com/p/DO2V3VTEffE/" target="_blank" rel="noopener">Open on Instagram ↗</a></div></div></div>
+    <h3>Now showing: <span>reels from LA</span></h3>
+    <div class="strip" id="strip-la"></div>
+    <div class="stripnav"><button data-strip="strip-la" data-dir="-1" aria-label="Previous">‹</button><button data-strip="strip-la" data-dir="1" aria-label="Next">›</button></div>
+
+
+
+    <div class="r66" id="route66">
+      <div class="shield"><svg viewBox="0 0 200 220" aria-label="Route 66 sign">
+        <path d="M100 6 C140 6 178 4 190 14 C196 60 186 90 196 120 C180 190 130 200 100 214 C70 200 20 190 4 120 C14 90 4 60 10 14 C22 4 60 6 100 6Z" fill="#fff" stroke="#1d1a16" stroke-width="6"/>
+        <text x="100" y="46" text-anchor="middle" font-family="Anton" font-size="22" fill="#1d1a16">CALIFORNIA</text>
+        <line x1="20" y1="58" x2="180" y2="58" stroke="#1d1a16" stroke-width="4"/>
+        <text x="100" y="86" text-anchor="middle" font-family="Anton" font-size="26" fill="#1d1a16">U S</text>
+        <text x="100" y="170" text-anchor="middle" font-family="Anton" font-size="92" fill="#1d1a16">66</text></svg></div>
+      <div class="txt">
+        <div class="act" style="color:#b3261e">END OF THE TRAIL · SANTA MONICA PIER</div>
+        <h4>Route 66</h4>
+        <p><b>Route 66</b> is the most famous road in America. It opened in <b>1926</b> and went all the way from <b>Chicago</b> to <b>Los Angeles</b>. Its symbolic end is the Santa Monica Pier, where you can find the famous <b>"End of the Trail"</b> sign.</p>
+        <div class="facts">
+          <div><strong>2026</strong>Route 66 turns 100 this year!</div>
+          <div><strong>8</strong>states from start to end</div>
+          <div><strong>≈2,400</strong>miles (about 3,900 km)</div>
+          <div><strong>1985</strong>it stopped being an official highway</div>
+        </div>
+        <p>🚗 Its nickname is <b>"The Mother Road"</b>. And the town of Radiator Springs in Pixar's <i>Cars</i> was inspired by the small towns on Route 66!</p>
+        <p><b>Your turn:</b> If you drove Route 66, what would you want to see on the way?</p>
+        <img src="img/smp-4.jpg" alt="Me at the Route 66 sign, Santa Monica Pier" style="width:100%;border-radius:12px;max-height:460px;object-fit:cover;margin-top:10px">
+      </div>
+      <div class="road"><span class="car">🚙</span></div>
+    </div>
+
+    <div class="lana" id="lana">
+      <div class="head">
+        <div class="act">SPECIAL GUEST STAR</div>
+        <div class="neon">Lana's L.A.</div>
+        <p>Lana Del Rey sings about the West Coast, Old Hollywood, diners and sunsets. Let's take a road trip through her Los Angeles!</p>
+      </div>
+      <div class="route" id="route"></div>
+      <div id="lcard"></div>
+
+      <div class="diner">
+        <h4>Role-play: at the diner 🍔</h4>
+        <div id="dialog"></div>
+        <small>Tap a line to hear it. Then switch roles!</small>
+      </div>
+    </div>
+
+    <h3>Let's <span>talk</span></h3>
+    <div class="talk">
+      <div class="card"><b>DID YOU KNOW?</b><p>The Hollywood sign first said "HOLLYWOODLAND". It was an ad for houses, built in 1923.</p></div>
+      <div class="card"><b>DID YOU KNOW?</b><p>"Los Angeles" is Spanish for "the angels". The city was part of Mexico until 1848.</p></div>
+      <div class="card"><b>DID YOU KNOW?</b><p>Venice Beach was built in 1905 with canals, to look like Venice in Italy. Some canals are still there! It's also the home of Muscle Beach and skateboard culture.</p></div>
+      <div class="card"><b>YOUR TURN</b><p>Christmas in LA is sunny, with palm trees, just like in Brazil! What do you do at Christmas?</p></div>
+    </div>
+
+    <h3>On the <span>film set</span></h3>
+    <div class="words" data-words="la"></div>
+    <div class="note">Tap a word to see what it means.</div>
+
+    <div class="next"><a class="btn ghost" href="#nashville">‹ Nashville</a><a class="btn" href="#percy">Next: Percy Jackson ›</a></div>
+  </div>
+</section>
+
+
+
+<!-- ========== PERCY JACKSON ========== -->
+<section class="scene" id="percy">
+  <header class="hero">
+    <div class="inner">
+      <div class="act">BONUS FEATURE</div>
+      <h2>Percy Jackson's America</h2>
+      <div class="sub">The Greek gods live in the USA now! I visited some of the places from the books, the movie and the series. Tap a pin.</div>
+    </div>
+  </header>
+  <div class="wrap">
+    <div class="map" id="pmap">
+      <svg viewBox="0 0 1000 562" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M60 170 L200 120 L420 110 L560 130 L700 150 L800 120 L900 90 L955 150 L930 230 L880 300 L840 380 L800 470 L700 450 L600 470 L520 520 L420 460 L300 450 L180 420 L90 350 L55 260Z" fill="#1d4268" stroke="#5f9bd1" stroke-width="3" opacity=".9"/>
+        <path id="ptrail" d="M905 200 Q760 300 640 300 Q380 260 180 320 Q120 340 90 345" fill="none" stroke="#e8c26a" stroke-width="4" stroke-dasharray="10 10"/>
+      </svg>
+    </div>
+    <div id="pcard"></div>
+    <div class="yt" style="margin-top:22px"><div class="ytbox"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/C4AXul4xVTQ?rel=0" title="Percy Jackson and the Olympians trailer" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div><div class="ytcap"><b>🎬 Percy Jackson and the Olympians: official trailer (Disney+)</b><a href="https://www.youtube.com/watch?v=C4AXul4xVTQ" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div>
+    <div class="note">Pins are approximate. Book = <i>The Lightning Thief</i> (2005) unless it says another book.</div>
+
+    <h3>Let's <span>talk</span></h3>
+    <div class="talk">
+      <div class="card"><b>IMAGINE</b><p>If you were a demigod, who would be your godly parent? Why?</p></div>
+      <div class="card"><b>BOOK OR SCREEN?</b><p>Did you read the books or watch the series first? Which one is better?</p></div>
+      <div class="card"><b>WORDS FROM MYTHS</b><p>"Panic" comes from the god Pan and "cereal" from Ceres. Can you think of other words?</p></div>
+    </div>
+    <div class="next"><a class="btn ghost" href="#los-angeles">‹ Los Angeles</a><a class="btn" href="#here-and-there">Next: Here &amp; There ›</a></div>
+  </div>
+</section>
+
+<!-- ========== HERE AND THERE ========== -->
+<section class="scene" id="here-and-there">
+  <header class="hero">
+    <div class="inner">
+      <div class="act">SPECIAL FEATURE</div>
+      <h2>Here &amp; There</h2>
+      <div class="sub">Brazil and the USA: what's the same, what's different, and what's a total surprise.</div>
+      <div class="split"><span>🇧🇷 Brazil</span><span class="vs">vs</span><span class="us">USA 🇺🇸</span></div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <h3>Game: <span>Brazil, USA or both?</span></h3>
+    <div class="game" id="game">
+      <div id="gplay">
+        <div class="gtop"><span>QUESTION <b id="gnum">1</b> / <span id="gtot"></span></span><span>SCORE <b id="gscore">0</b></span></div>
+        <div class="prog"><i id="gbar" style="width:0"></i></div>
+        <p class="stmt" id="gstmt"></p>
+        <div class="opts">
+          <button class="opt br" data-a="br" type="button"><span>🇧🇷</span>Brazil</button>
+          <button class="opt both" data-a="both" type="button"><span>🤝</span>Both</button>
+          <button class="opt us" data-a="us" type="button"><span>🇺🇸</span>USA</button>
+        </div>
+        <div class="reveal" id="greveal"></div>
+        <button class="btn gnext" id="gnext" type="button">Next ›</button>
+      </div>
+      <div class="final" id="gfinal">
+        <div class="act">THAT'S A WRAP!</div>
+        <div class="score" id="gfscore"></div>
+        <p id="gfmsg"></p>
+        <button class="btn" id="gagain" type="button">Play again</button>
+      </div>
+    </div>
+
+    <h3>Explore: <span>flip the card</span></h3>
+    <div class="topics" id="topics"></div>
+    <div class="cmp" id="cmp"></div>
+    <div class="note">Green side = Brazil. Tap to flip to the USA.</div>
+
+    <h3>Watch out: <span>false friends</span></h3>
+    <div class="ff" id="ff"></div>
+    <div class="note">These words look like Portuguese, but they mean something different. Guess first, then tap!</div>
+
+    <h3>Your <span>turn</span></h3>
+    <div class="talk">
+      <div class="card"><b>OPINION</b><p>Which American tradition would you like to bring to Brazil? Why?</p></div>
+      <div class="card"><b>TEACH ME</b><p>Which Brazilian tradition should Americans try? Explain it in English!</p></div>
+      <div class="card"><b>SURPRISE</b><p>What was the biggest surprise for you today?</p></div>
+    </div>
+
+    <div class="next"><a class="btn ghost" href="#percy">‹ Percy Jackson</a><a class="btn" href="#games">Next: Games ›</a></div>
+  </div>
+</section>
+
+
+<!-- ========== FINALE: GAMES ========== -->
+<section class="scene" id="games">
+  <header class="hero" style="background:radial-gradient(circle at 50% 0,#c8102e 0,#4a0612 45%,var(--bg) 100%)">
+    <div class="inner"><div class="act">POST-CREDITS SCENE</div><h2>Games</h2><div class="sub">Were you paying attention? Let's find out!</div></div>
+  </header>
+  <div class="wrap">
+    <h3>Memory: <span>place + movie</span></h3>
+    <div class="memtop"><span>MOVES <b id="mmoves">0</b></span><span>PAIRS <b id="mpairs">0</b> / 6</span></div>
+    <div class="mem" id="mem"></div>
+    <div style="text-align:center;margin-top:14px"><button class="btn ghost" id="mreset" type="button">Shuffle ↺</button></div>
+
+    <h3>Final <span>quiz</span></h3>
+    <div class="game" id="quiz">
+      <div id="qplay">
+        <div class="gtop"><span>QUESTION <b id="qnum">1</b> / <span id="qtot"></span></span><span>SCORE <b id="qscore">0</b></span></div>
+        <div class="prog"><i id="qbar" style="width:0"></i></div>
+        <p class="stmt" id="qstmt"></p>
+        <div class="opts" id="qopts" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))"></div>
+        <div class="reveal" id="qrev"></div>
+        <button class="btn gnext" id="qnext" type="button">Next ›</button>
+      </div>
+      <div class="final" id="qfinal"><div class="act">THAT'S A WRAP!</div><div class="score" id="qfs"></div><p id="qfm"></p><button class="btn" id="qagain" type="button">Play again</button></div>
+    </div>
+
+    <div class="credits">
+      <div class="act">THE END</div>
+      <p class="neon" style="font-size:clamp(40px,7vw,72px);margin:.2em 0">Thank you!</p>
+      <p>Directed by Rogério · Starring Sofia · Filmed on location in New York, Nashville and Los Angeles</p>
+    </div>
+    <div class="next"><a class="btn ghost" href="#here-and-there">‹ Here &amp; There</a><a class="btn" href="#intro">Back to opening</a></div>
+  </div>
+</section>
+<div id="lightbox"><figure style="margin:0"><img alt=""><p></p></figure></div>
+
+<footer>My Life in a Movie · an English class by Rogério</footer>
+
+<script>
+{
+  // ---- Reels (Instagram) ----
+  const reels = {
+    "strip-ny": ["DTGGkkYDuFb","DTQmI1agVgW","DT3bG8fksAE"],
+    "strip-la": ["DOEpSZREoua","DhLPd8HiS76","DckKmLHiCB9","Da8Qqi0CYZk",["DZawaXCSSK2","Venice Beach"]]
+  };
+  for (const [id, list] of Object.entries(reels)) {
+    document.getElementById(id).innerHTML = list.map((r, i) => { const [code, label] = Array.isArray(r) ? r : [r, "Scene " + (i + 1)]; return `
+      <figure class="reel" style="margin:0">
+        <div class="tag"><span>${label}</span><em>TAKE ${i + 1}</em></div>
+        <iframe loading="lazy" src="https://www.instagram.com/reel/${code}/embed/" allowtransparency="true" allow="encrypted-media; autoplay; fullscreen" title="Instagram reel ${i + 1}"></iframe>
+        <a class="open" href="https://www.instagram.com/reel/${code}/" target="_blank" rel="noopener">Open on Instagram ↗</a>
+      </figure>`; }).join("");
+  }
+  document.querySelectorAll(".stripnav button").forEach(b => b.addEventListener("click", () => {
+    const s = document.getElementById(b.dataset.strip);
+    s.scrollBy({ left: b.dataset.dir * (s.querySelector(".reel").offsetWidth + 18), behavior: "smooth" });
+  }));
+
+  // ---- Vocabulary ----
+  const words = {
+    ny: [
+      ["the Big Apple", "a nickname for New York City"],
+      ["skyline", "the shape of the buildings against the sky"],
+      ["block", "the distance from one street to the next: \"It's two blocks away.\""],
+      ["subway", "the underground train (in the UK: the tube)"],
+      ["grab a slice", "buy a quick piece of pizza"],
+      ["on location", "filmed in a real place, not in a studio"],
+      ["the city that never sleeps", "a city that is busy day and night"]
+    ],
+    la: [
+      ["Action! / Cut!", "what the director says to start and stop a scene"],
+      ["That's a wrap!", "filming is finished"],
+      ["set", "the place where a scene is filmed"],
+      ["shoot", "to film (noun: a shoot = a day of filming)"],
+      ["landmark", "a famous place everybody recognizes"],
+      ["freeway", "a big fast road (in LA everybody drives!)"],
+      ["steal the show", "to be the best, most noticed person in something"]
+    ]
+  };
+  words.nash = [
+      ["Music City", "Nashville's nickname"],
+      ["country music", "American music with guitars, banjos and stories about real life"],
+      ["a honky-tonk", "a bar with live country music"],
+      ["a songwriter", "a person who writes songs"],
+      ["a hit", "a very popular song"],
+      ["a record label", "a company that produces and sells music"],
+      ["y'all", "\"you all\": how people say \"you\" (plural) in the South"],
+      ["cowboy boots", "the typical boots of country music 🤠"]
+  ];
+  document.querySelectorAll("[data-words]").forEach(box => {
+    box.innerHTML = words[box.dataset.words].map(([w, d]) =>
+      `<button class="word" type="button"><strong>${w}</strong><span class="def">${d}</span></button>`).join("");
+  });
+  document.addEventListener("click", e => {
+    const w = e.target.closest(".word");
+    if (!w) return;
+    w.classList.toggle("open");
+    try {
+      const u = new SpeechSynthesisUtterance(w.querySelector("strong").textContent.replace("/", ","));
+      u.lang = "en-US"; u.rate = .9; speechSynthesis.cancel(); speechSynthesis.speak(u);
+    } catch (_) {}
+  });
+
+
+  // ---- Here & There: game ----
+  const Q = [
+    ["People eat rice and beans almost every day.", "br", "Rice and beans (arroz e feijão) is the classic Brazilian lunch. In the US, a typical lunch is a quick sandwich."],
+    ["You leave a 15 to 20% tip at a restaurant.", "us", "In the US, tipping is expected: waiters earn a big part of their money from tips. In Brazil, a 10% service charge is usually already on the bill."],
+    ["Christmas happens in the summer.", "br", "In Brazil, Christmas is hot! In most of the US it's winter, and in some places there's snow. (In LA it's sunny, but still winter!)"],
+    ["Kids sing a birthday song and blow out the candles.", "both", "Same tradition! Brazilians sing \"Parabéns pra você\", Americans sing \"Happy Birthday to you\" and make a wish."],
+    ["The weather report says it's 75 degrees. That's a nice day!", "us", "The US uses Fahrenheit. 75°F is about 24°C. In Brazil, 75 degrees would be impossible!"],
+    ["People wear white clothes on New Year's Eve.", "br", "In Brazil, white means peace for the new year, and some people jump seven waves at the beach. In New York, people watch the ball drop in Times Square."],
+    ["Families eat turkey on Thanksgiving, in November.", "us", "Thanksgiving is on the fourth Thursday of November. It's one of the biggest holidays in the US, bigger than Christmas for some families!"],
+    ["Friends greet each other with a kiss on the cheek.", "br", "In Brazil, a hug and a kiss on the cheek are normal. In the US, people usually wave, shake hands or hug close friends, and keep more personal space."],
+    ["Kids go trick-or-treating on Halloween.", "us", "On October 31st, American kids wear costumes and knock on doors to ask for candy: \"Trick or treat!\""],
+    ["People celebrate with quadrilha, corn food and bonfires in June.", "br", "That's Festa Junina! There's nothing like it in the US."],
+    ["Christmas Day is written 12/25.", "us", "Americans write the month first: month/day/year. In Brazil it's 25/12."],
+    ["\"Football\" is a game where you kick a round ball with your feet.", "br", "In the US, that game is \"soccer\". American \"football\" uses an oval ball, and players mostly carry it with their hands!"],
+    ["The price on the tag is exactly what you pay.", "br", "In the US, sales tax is added at the register, so you pay a little more than the price on the tag. Surprise!"],
+    ["People love to go to the beach in summer.", "both", "Both! Brazil has more than 7,000 km of coast, and LA has Santa Monica and Venice Beach."]
+  ];
+  let qi = 0, score = 0;
+  const $ = id => document.getElementById(id);
+  const opts = [...document.querySelectorAll(".opt")];
+  const names = { br: "Brazil 🇧🇷", us: "the USA 🇺🇸", both: "Both 🤝" };
+  $("gtot").textContent = Q.length;
+  function drawQ() {
+    const [t] = Q[qi];
+    $("gnum").textContent = qi + 1;
+    $("gbar").style.width = (qi / Q.length * 100) + "%";
+    $("gstmt").textContent = t;
+    $("greveal").className = "reveal";
+    $("gnext").style.display = "none";
+    opts.forEach(o => { o.disabled = false; o.classList.remove("right"); });
+  }
+  opts.forEach(o => o.addEventListener("click", () => {
+    const [, ans, why] = Q[qi];
+    const ok = o.dataset.a === ans;
+    if (ok) { score++; confetti(18); }
+    $("gscore").textContent = score;
+    opts.forEach(x => { x.disabled = true; if (x.dataset.a === ans) x.classList.add("right"); });
+    const r = $("greveal");
+    r.innerHTML = `<strong>${ok ? "Correct! 🎉" : "Not quite!"}</strong> The answer is ${names[ans]}. `;
+    r.append(why);
+    r.classList.add("show");
+    $("gnext").style.display = "inline-flex";
+    $("gnext").textContent = qi === Q.length - 1 ? "See my score ›" : "Next ›";
+  }));
+  $("gnext").addEventListener("click", () => {
+    qi++;
+    if (qi < Q.length) return drawQ();
+    $("gplay").style.display = "none";
+    $("gfinal").style.display = "block";
+    $("gfscore").textContent = score + " / " + Q.length;
+    $("gfmsg").textContent = score >= Q.length - 2 ? "Oscar-worthy! You're a culture expert. 🏆" : score >= Q.length / 2 ? "Great performance! Standing ovation! 👏" : "Good take! Let's shoot it again. 🎬";
+    confetti(60);
+  });
+  $("gagain").addEventListener("click", () => {
+    qi = 0; score = 0; $("gscore").textContent = 0;
+    $("gplay").style.display = "block"; $("gfinal").style.display = "none"; drawQ();
+  });
+  drawQ();
+
+  function confetti(n) {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cols = ["#009b3a", "#fedf00", "#1b2a6b", "#b31942", "#ffffff", "#e8c26a"];
+    for (let i = 0; i < n; i++) {
+      const c = document.createElement("i");
+      c.className = "confetti";
+      c.style.left = Math.random() * 100 + "vw";
+      c.style.background = cols[i % cols.length];
+      c.style.animationDuration = (1.6 + Math.random() * 1.6) + "s";
+      c.style.animationDelay = (Math.random() * .4) + "s";
+      document.body.append(c);
+      setTimeout(() => c.remove(), 4000);
+    }
+  }
+
+  // ---- Here & There: flip cards ----
+  const C = {
+    "🍽️ Food": [
+      ["Main meal", "Lunch is the big meal: rice, beans, meat and salad, around noon.", "Dinner is the big meal, often early, around 6 pm. Lunch is quick: a sandwich or a salad."],
+      ["Breakfast", "Coffee with milk, bread with butter (pão francês!), fruit.", "Pancakes, eggs and bacon, cereal with milk, or a bagel."],
+      ["Portions", "A normal size soda is around 350 ml.", "A \"large\" soda can be over 1 liter, and refills are often free!"]
+    ],
+    "🎄 Holidays": [
+      ["Christmas", "The big dinner (ceia) is on December 24th at midnight. Summer, beach and Secret Santa (amigo secreto).", "Kids open presents on the morning of December 25th. Santa comes down the chimney and eats cookies and milk."],
+      ["New Year", "White clothes, fireworks on the beach, jumping seven waves.", "The ball drop in Times Square, a countdown, and a kiss at midnight."],
+      ["Only here!", "Carnival and Festa Junina.", "Thanksgiving, Halloween and the Fourth of July (Independence Day)."]
+    ],
+    "🏫 School": [
+      ["Getting there", "Kids walk, take a van, or parents drive them.", "The famous yellow school bus!"],
+      ["Grades", "Grades from 0 to 10.", "Letter grades: A, B, C, D and F (F = fail)."],
+      ["Clothes", "Many schools use a uniform.", "Most public schools have no uniform: you wear your own clothes."]
+    ],
+    "👋 People": [
+      ["Saying hi", "A hug and a kiss on the cheek, even with new people.", "A wave, a handshake, or a hug with close friends. Personal space is bigger."],
+      ["Small talk", "\"Tudo bem?\" \"Tudo!\"", "\"How are you?\" \"Good, thanks! You?\" It's a greeting, not a real question!"],
+      ["Time", "Arriving 15 minutes late to a party is normal.", "If a party starts at 7, people arrive at 7 (or a few minutes later)."]
+    ],
+    "📏 Numbers": [
+      ["Temperature", "Celsius: 30°C is a hot day.", "Fahrenheit: 86°F is a hot day."],
+      ["Distance", "Kilometers and meters.", "Miles and feet. 1 mile = 1.6 km."],
+      ["Dates", "Day/month/year: 25/12.", "Month/day/year: 12/25."]
+    ]
+  };
+  const topics = Object.keys(C);
+  function drawTopic(t) {
+    document.querySelectorAll("#topics button").forEach(b => b.setAttribute("aria-pressed", b.textContent === t));
+    $("cmp").innerHTML = C[t].map(([h, br, us]) => `
+      <button class="flip" type="button"><div class="in">
+        <div class="f"><small>🇧🇷 BRAZIL</small><h4>${h}</h4><p>${br}</p><span class="hint">Tap to see the USA ›</span></div>
+        <div class="b"><small>🇺🇸 USA</small><h4>${h}</h4><p>${us}</p><span class="hint">‹ Tap to go back</span></div>
+      </div></button>`).join("");
+  }
+  $("topics").innerHTML = topics.map(t => `<button type="button" aria-pressed="false">${t}</button>`).join("");
+  $("topics").addEventListener("click", e => { const b = e.target.closest("button"); if (b) drawTopic(b.textContent); });
+  $("cmp").addEventListener("click", e => { const f = e.target.closest(".flip"); if (f) f.classList.toggle("on"); });
+  drawTopic(topics[0]);
+
+  // ---- False friends ----
+  const FF = [
+    ["pretend", "pretender?", "fingir", "pretender = to intend / to plan"],
+    ["push", "puxar?", "empurrar", "puxar = pull"],
+    ["parents", "parentes?", "pai e mãe", "parentes = relatives"],
+    ["college", "colégio?", "faculdade", "colégio = school"],
+    ["exquisite", "esquisito?", "requintado, lindo", "esquisito = weird"],
+    ["actually", "atualmente?", "na verdade", "atualmente = nowadays"],
+    ["library", "livraria?", "biblioteca", "livraria = bookstore"],
+    ["fabric", "fábrica?", "tecido", "fábrica = factory"]
+  ];
+  $("ff").innerHTML = FF.map(([w, q, a, n]) =>
+    `<button class="ffc" type="button"><strong>${w}</strong><span class="q">Does it mean "${q}" 🤔</span><span class="a">No! <b>${w}</b> = <i>${a}</i><br><small style="color:var(--muted)">${n}</small></span></button>`).join("");
+  $("ff").addEventListener("click", e => { const c = e.target.closest(".ffc"); if (c) c.classList.toggle("open"); });
+
+
+  // ---- Lana's LA ----
+  const L = [
+    { icon: "🥤", name: "Mel's Drive-In", where: "Sunset Boulevard, West Hollywood",
+      facts: [
+        "On the menu: the <b>\"Lana Del Rey Shake\"</b>, a chocolate milkshake with Oreo cookies.",
+        "Lana has visited many times. There are signed Lana posters on the wall, and her songs are on the jukebox.",
+        "Mel's started in San Francisco in 1947. It's the diner in the opening scene of the movie <i>American Graffiti</i> (1973)."
+      ],
+      side: ["WORDS", "diner · drive-in · jukebox · booth · milkshake · \"to go\""],
+      task: "Would you order the Lana Del Rey Shake? What would YOUR shake be called?", img: ["lana-1", "lana-2"] },
+    { icon: "🌊", name: "West Coast", where: "Marina del Rey and Venice · 2014",
+      facts: [
+        "The video was filmed on the beaches of Marina del Rey and Venice in April 2014.",
+        "It's in black and white, like an old Hollywood movie (people called it \"film noir\").",
+        "The song debuted at No. 17 on the Billboard Hot 100, her highest debut at the time."
+      ],
+      side: ["WORDS", "the West Coast vs the East Coast · black and white · shore · waves"],
+      task: "Why do you think she filmed it in black and white? How does it make you feel?", yt: "oKxuiw3iMBE" },
+    { icon: "🕶️", name: "Shades of Cool", where: "Los Angeles at night · 2014",
+      facts: [
+        "Directed by Jake Nava and released in June 2014.",
+        "It shows the streets of Los Angeles at night, a 1970s-style neighborhood and a swimming pool.",
+        "\"Shades\" has two meanings: sunglasses 🕶️ and tones of a color. That's a pun!"
+      ],
+      side: ["WORDS", "shades (= sunglasses) · a pun · at night · a pool"],
+      task: "Rogério visited this place! Let's watch the video.", yt: "rJABBmAMXnY" },
+    { icon: "🛳️", name: "Doin' Time", where: "Long Beach · 2019",
+      facts: [
+        "\"Doin' Time\" is a song by <b>Sublime</b>, a band from <b>Long Beach</b>, a beach city south of Los Angeles.",
+        "Lana Del Rey recorded her own version (a <b>cover</b>) in 2019, and it became a summer hit.",
+        "Rogério went to Long Beach! Look at his post."
+      ],
+      side: ["WORDS", "a cover (song) · a band · a beach city · a summer hit"],
+      task: "What song would you like to make a cover of?", ig: "DOopndokuB8" },
+    { icon: "🎨", name: "Venice mural", where: "Venice Beach",
+      facts: [
+        "There's a giant black-and-white mural of Lana on a building in Venice, painted by the artist Jonas Never.",
+        "Venice Beach also has Muscle Beach and a famous skatepark.",
+        "Remember Rogério's Venice Beach reel? It's right there!"
+      ],
+      side: ["WORDS", "a mural · street art · boardwalk · skatepark"],
+      task: "Is there street art in your city? Describe one.", img: ["lana-5", "venice-2"] },
+    { icon: "⭐", name: "Old Hollywood", where: "Hollywood Boulevard",
+      facts: [
+        "Lana loves the glamour of 1950s and 60s Hollywood: old movie stars, vintage dresses and classic cars.",
+        "She often mentions Elvis Presley. His star is on the Hollywood Walk of Fame.",
+        "\"Vintage\" = old, classic and stylish."
+      ],
+      side: ["WORDS", "vintage · glamour · a movie star · classic cars"],
+      task: "Which decade would you like to visit: the 50s, 60s, 70s, 80s or 90s? Why?", img: ["lana-6", "lana-4"] }
+  ];
+  function drawStop(i) {
+    document.querySelectorAll(".stop").forEach((b, j) => b.setAttribute("aria-pressed", i === j));
+    const t = L[i];
+    $("lcard").innerHTML = `<div class="lcard">
+      <div><h4>${t.icon} ${t.name}</h4><div class="where">📍 ${t.where}</div>
+        <ul>${t.facts.map(f => `<li>${f}</li>`).join("")}</ul></div>
+      <div class="side"><b>${t.side[0]}</b>${t.side[1]}
+        <b style="margin-top:14px">YOUR TURN</b>${t.task}
+</div>
+      ${t.img ? `<div class="photos" style="grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))">${t.img.map(f => `<figure><img src="img/${f}.jpg" alt="${t.name}"></figure>`).join("")}</div>` : ""}
+      ${t.ig ? `<div class="reel" style="grid-column:1/-1;flex:none;width:100%;max-width:420px;margin:0 auto"><iframe loading="lazy" src="https://www.instagram.com/p/${t.ig}/embed/" title="${t.name}" allowtransparency="true" style="height:640px"></iframe><a class="open" href="https://www.instagram.com/p/${t.ig}/" target="_blank" rel="noopener">Open on Instagram ↗</a></div>` : ""}
+      ${t.yt ? `<div class="yt" style="grid-column:1/-1"><div class="ytbox"><iframe loading="lazy" src="https://www.youtube-nocookie.com/embed/${t.yt}?rel=0" title="${t.name}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe></div><div class="ytcap"><b>🎬 Lana Del Rey: ${t.name}</b><a href="https://www.youtube.com/watch?v=${t.yt}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div></div>` : ""}
+    </div>`;
+  }
+  $("route").innerHTML = L.map((t, i) => `<button class="stop" type="button" aria-pressed="false"><span class="dot">${t.icon}</span>${t.name}</button>`).join("");
+  $("route").addEventListener("click", e => { const b = e.target.closest(".stop"); if (b) drawStop([...b.parentNode.children].indexOf(b)); });
+  drawStop(0);
+
+  const D = [
+    ["Server", "Hi there! Welcome to Mel's. What can I get you?"],
+    ["You", "Hi! Can I get a Lana Del Rey Shake, please?"],
+    ["Server", "Sure! For here or to go?"],
+    ["You", "For here, please. And can I have some fries?"],
+    ["Server", "You got it. Anything else?"],
+    ["You", "No, that's all. Thank you!"],
+    ["Server", "Enjoy! Have a good one!"]
+  ];
+  $("dialog").innerHTML = D.map(([w, t]) => `<div class="line ${w === "You" ? "you" : ""}"><span class="who">${w}</span><button class="say" type="button">${t}</button></div>`).join("");
+  $("dialog").addEventListener("click", e => {
+    const b = e.target.closest(".say"); if (!b) return;
+    try { const u = new SpeechSynthesisUtterance(b.textContent); u.lang = "en-US"; u.rate = .92; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (_) {}
+  });
+
+
+  // ---- Percy Jackson map ----
+  const P = [
+    { x: 90, y: 30, icon: "🏙️", name: "Empire State Building", city: "New York", src: "Book · Disney+ series, episode 8",
+      facts: ["Mount Olympus is above the Empire State Building, on the secret <b>600th floor</b>!",
+              "At the end of the story, Percy takes Zeus's master bolt up to Olympus in the elevator.",
+              "The real building has 102 floors and opened in 1931."],
+      img: "esb-2", words: "a skyscraper · an elevator · the top floor", task: "Rogério was there! What would you ask Zeus?" },
+    { x: 64, y: 54, icon: "🏛️", name: "The Parthenon", city: "Nashville, Tennessee", src: "Movie (2010)",
+      facts: ["A full-size copy of the Parthenon in Athens, built in 1897. Nashville's nickname is \"the Athens of the South\".",
+              "Inside there's a giant gold statue of Athena, about 42 feet (13 m) tall.",
+              "In the 2010 movie, Percy, Annabeth and Grover fight a Hydra here!"],
+      img: "nash-4", words: "a replica · a statue · gold leaf · a goddess", task: "Annabeth is the daughter of Athena. What is Athena the goddess of?" },
+    { x: 17, y: 52, icon: "🌊", name: "Hoover Dam", city: "Nevada / Arizona border", src: "Book 3 · The Titan's Curse",
+      facts: ["A giant dam on the Colorado River, built in the 1930s, between Nevada and Arizona.",
+              "In <i>The Titan's Curse</i>, Percy and his friends fight skeleton warriors here.",
+              "They make lots of jokes with the word \"dam\": \"the dam snack bar\", \"a dam T-shirt\". (Say it out loud! It sounds like another word 😉)"],
+      words: "a dam · a river · a pun", task: "Why is the \"dam\" joke funny?" },
+    { x: 10, y: 58, icon: "💀", name: "The Underworld", city: "Los Angeles", src: "Book · Disney+ series, episode 7",
+      facts: ["The entrance to Hades's kingdom, the Underworld, is in Los Angeles!",
+              "In the book, it's inside a recording studio: DOA Recording Studios.",
+              "In the series, the trio first goes into a waterbed store owned by \"Crusty\" (Procrustes)."],
+      words: "the Underworld · an entrance · a ghost", task: "Why do you think Rick Riordan put the Underworld in LA?" },
+    { x: 6, y: 64, icon: "🎡", name: "Santa Monica", city: "Los Angeles", src: "Book",
+      facts: ["After escaping the Underworld, Percy, Annabeth and Grover come out of the ocean at Santa Monica Beach.",
+              "Then Percy fights Ares, the god of war, on the beach, and wins with the help of a giant wave!",
+              "Santa Monica Pier is also the end of Route 66."],
+      img: "smp-1", words: "a pier · a wave · the god of war", task: "Percy is the son of Poseidon. What can he do with water?" }
+  ];
+  $("pmap").insertAdjacentHTML("beforeend", P.map((p, i) => `<button class="pin" type="button" style="left:${p.x}%;top:${p.y}%" aria-pressed="false" data-i="${i}"><span class="bolt"><span>${p.icon}</span></span>${p.name}</button>`).join(""));
+  function drawPin(i) {
+    document.querySelectorAll(".pin").forEach(b => b.setAttribute("aria-pressed", b.dataset.i == i));
+    const p = P[i];
+    $("pcard").innerHTML = `<div class="pcard"><div><h4>${p.icon} ${p.name}</h4><div class="src">📍 ${p.city} · ${p.src}</div>
+      <ul>${p.facts.map(f => `<li>${f}</li>`).join("")}</ul></div>
+      <div class="side"><b>WORDS</b>${p.words}<b style="margin-top:14px">YOUR TURN</b>${p.task}
+      ${p.img ? `<img class="pp" src="img/${p.img}.jpg" alt="${p.name}">` : ""}</div></div>`;
+  }
+  $("pmap").addEventListener("click", e => { const b = e.target.closest(".pin"); if (b) drawPin(+b.dataset.i); });
+  drawPin(0);
+
+
+  // ---- Nashville: who's the star ----
+  const W = [
+    ["She played Hannah Montana on Disney Channel.", "Miley Cyrus"],
+    ["She wrote \"I Will Always Love You\".", "Dolly Parton"],
+    ["She was discovered at the Bluebird Cafe.", "Taylor Swift"],
+    ["She has her own theme park.", "Dolly Parton"],
+    ["Her dad is the singer Billy Ray Cyrus.", "Miley Cyrus"],
+    ["She was born in Pennsylvania and moved to Tennessee at 14.", "Taylor Swift"],
+    ["She is Miley Cyrus's godmother.", "Dolly Parton"]
+  ];
+  const WS = ["Dolly Parton", "Miley Cyrus", "Taylor Swift"];
+  let wi = 0, ws = 0;
+  $("wtot").textContent = W.length;
+  $("wopts").innerHTML = WS.map(n => `<button class="opt" type="button">${n}</button>`).join("");
+  const wopts = [...$("wopts").children];
+  function drawW() {
+    $("wnum").textContent = wi + 1; $("wclue").textContent = W[wi][0];
+    $("wrev").className = "reveal"; $("wnext").style.display = "none";
+    wopts.forEach(o => { o.disabled = false; o.classList.remove("right"); });
+  }
+  wopts.forEach(o => o.addEventListener("click", () => {
+    const ok = o.textContent === W[wi][1];
+    if (ok) { ws++; confetti(14); }
+    $("wscore").textContent = ws;
+    wopts.forEach(x => { x.disabled = true; if (x.textContent === W[wi][1]) x.classList.add("right"); });
+    $("wrev").innerHTML = `<strong>${ok ? "Yes! 🎉" : "Oops!"}</strong> It's ${W[wi][1]}.`;
+    $("wrev").classList.add("show");
+    $("wnext").style.display = "inline-flex";
+    $("wnext").textContent = wi === W.length - 1 ? "Play again ↺" : "Next clue ›";
+  }));
+  $("wnext").addEventListener("click", () => { wi++; if (wi >= W.length) { wi = 0; ws = 0; $("wscore").textContent = 0; } drawW(); });
+  drawW();
+
+
+  // ---- Memory ----
+  const M = [["griffith-2","La La Land"],["nash-4","Percy Jackson (2010)"],["movies-5","Barbie"],["smp-4","Cars (Route 66)"],["esb-2","King Kong"],["lana-5","Lana Del Rey"]];
+  let mFirst = null, mLock = false, mMoves = 0, mPairs = 0;
+  function dealMem() {
+    const cards = M.flatMap(([img, t], i) => [{ i, img }, { i, t }]).sort(() => Math.random() - .5);
+    mFirst = null; mLock = false; mMoves = 0; mPairs = 0; $("mmoves").textContent = 0; $("mpairs").textContent = 0;
+    $("mem").innerHTML = cards.map(c => `<button class="mc" type="button" data-i="${c.i}"><div class="in"><div class="f">🎬</div><div class="b">${c.img ? `<img src="img/${c.img}.jpg" alt="">` : c.t}</div></div></button>`).join("");
+  }
+  $("mem").addEventListener("click", e => {
+    const c = e.target.closest(".mc"); if (!c || mLock || c.classList.contains("up") || c.classList.contains("done")) return;
+    c.classList.add("up");
+    if (!mFirst) { mFirst = c; return; }
+    mMoves++; $("mmoves").textContent = mMoves;
+    if (mFirst.dataset.i === c.dataset.i) {
+      [mFirst, c].forEach(x => { x.classList.remove("up"); x.classList.add("done"); });
+      mFirst = null; mPairs++; $("mpairs").textContent = mPairs; confetti(mPairs === M.length ? 80 : 16);
+    } else { mLock = true; const a = mFirst; mFirst = null; setTimeout(() => { a.classList.remove("up"); c.classList.remove("up"); mLock = false; }, 900); }
+  });
+  $("mreset").addEventListener("click", dealMem);
+  dealMem();
+
+  // ---- Final quiz ----
+  const FQ = [
+    ["Where is Mount Olympus in Percy Jackson?", ["On the Empire State Building's 600th floor", "Under the Statue of Liberty", "In Central Park"], 0, "It's on the secret 600th floor of the Empire State Building!"],
+    ["In which movie do two people dance in the Griffith Observatory planetarium?", ["Barbie", "La La Land", "Jaws"], 1, "La La Land (2016) won 6 Oscars."],
+    ["What is Nashville's nickname?", ["The Big Apple", "Music City", "The City of Angels"], 1, "Music City! The Big Apple is New York, and Los Angeles means \"the angels\"."],
+    ["Where does Route 66 end?", ["Times Square", "Santa Monica Pier", "Hoover Dam"], 1, "The \"End of the Trail\" sign is on Santa Monica Pier."],
+    ["What's in the Lana Del Rey Shake at Mel's Drive-In?", ["Strawberry and banana", "Chocolate and Oreo", "Vanilla and coffee"], 1, "Chocolate with Oreo cookies."],
+    ["In Gossip Girl, how does Serena arrive in Manhattan?", ["By train, at Grand Central", "By plane", "By yellow taxi"], 0, "She arrives by train at Grand Central Terminal."],
+    ["Who is Miley Cyrus's godmother?", ["Taylor Swift", "Dolly Parton", "Lana Del Rey"], 1, "Dolly Parton! She even appeared on Hannah Montana."],
+    ["\"Push\" means...", ["puxar", "empurrar"], 1, "Push = empurrar. Pull = puxar. A false friend!"],
+    ["In the USA, how much do you usually tip at a restaurant?", ["Nothing", "15 to 20%", "50%"], 1, "15 to 20%. Tips are a big part of a server's pay."],
+    ["What did the Hollywood sign say in 1923?", ["HOLLYWOODLAND", "HOLLY WOOD", "LOS ANGELES"], 0, "HOLLYWOODLAND: it was an ad for houses."]
+  ];
+  let fi = 0, fs = 0;
+  $("qtot").textContent = FQ.length;
+  function drawF() {
+    const [q, o] = FQ[fi];
+    $("qnum").textContent = fi + 1; $("qbar").style.width = (fi / FQ.length * 100) + "%"; $("qstmt").textContent = q;
+    $("qopts").innerHTML = o.map((x, i) => `<button class="opt" style="background:#2a2a30" type="button" data-i="${i}">${x}</button>`).join("");
+    $("qrev").className = "reveal"; $("qnext").style.display = "none";
+  }
+  $("qopts").addEventListener("click", e => {
+    const b = e.target.closest(".opt"); if (!b || b.disabled) return;
+    const [, , ans, why] = FQ[fi], ok = +b.dataset.i === ans;
+    if (ok) { fs++; confetti(18); } $("qscore").textContent = fs;
+    [...$("qopts").children].forEach((x, i) => { x.disabled = true; if (i === ans) x.classList.add("right"); });
+    $("qrev").innerHTML = `<strong>${ok ? "Correct! 🎉" : "Not quite!"}</strong> `; $("qrev").append(why); $("qrev").classList.add("show");
+    $("qnext").style.display = "inline-flex"; $("qnext").textContent = fi === FQ.length - 1 ? "See my score ›" : "Next ›";
+  });
+  $("qnext").addEventListener("click", () => {
+    fi++; if (fi < FQ.length) return drawF();
+    $("qplay").style.display = "none"; $("qfinal").style.display = "block"; $("qfs").textContent = fs + " / " + FQ.length;
+    $("qfm").textContent = fs >= 8 ? "And the Oscar goes to... YOU! 🏆" : fs >= 5 ? "Great performance! 👏" : "Good take! Let's shoot it again 🎬"; confetti(80);
+  });
+  $("qagain").addEventListener("click", () => { fi = 0; fs = 0; $("qscore").textContent = 0; $("qplay").style.display = "block"; $("qfinal").style.display = "none"; drawF(); });
+  drawF();
+
+  // ---- Lightbox ----
+  document.addEventListener("click", e => {
+    const f = e.target.closest(".photos figure img");
+    const lb = $("lightbox");
+    if (f) { lb.querySelector("img").src = f.src; lb.querySelector("p").textContent = f.alt; lb.classList.add("on"); return; }
+    if (e.target.closest("#lightbox")) lb.classList.remove("on");
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape") $("lightbox").classList.remove("on"); });
+
+  // ---- Routing ----
+  const ids = ["intro", "new-york", "nashville", "los-angeles", "percy", "here-and-there", "games"];
+  function show() {
+    const id = ids.includes(location.hash.slice(1)) ? location.hash.slice(1) : "intro";
+    document.querySelectorAll("section.scene").forEach(s => s.classList.toggle("on", s.id === id));
+    document.querySelectorAll("nav a.tab").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + id));
+    window.scrollTo(0, 0);
+  }
+  addEventListener("hashchange", show);
+  show();
+  addEventListener("keydown", e => {
+    if (e.target.closest("input,textarea")) return;
+    const i = ids.indexOf(location.hash.slice(1) || "intro");
+    if (e.key === "PageDown" || (e.key === "ArrowRight" && e.altKey)) location.hash = ids[Math.min(i + 1, ids.length - 1)];
+    if (e.key === "PageUp" || (e.key === "ArrowLeft" && e.altKey)) location.hash = ids[Math.max(i - 1, 0)];
+  });
+}
+</script>
+</body>
+</html>
